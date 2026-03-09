@@ -1,0 +1,10423 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國中英文 2000 單字練習</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --primary:#2563eb;
+      --primary-2:#dbeafe;
+      --accent:#f59e0b;
+      --good:#16a34a;
+      --bad:#dc2626;
+      --border:#e5e7eb;
+      --shadow:0 10px 30px rgba(15,23,42,.08);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+      background:linear-gradient(180deg,#f8fbff 0%, #f4f7fb 100%);
+      color:var(--text);
+    }
+    .wrap{
+      max-width:980px;
+      margin:0 auto;
+      padding:18px 16px 40px;
+    }
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:16px;
+    }
+    .title{
+      font-size:clamp(1.5rem,3vw,2.1rem);
+      font-weight:800;
+      letter-spacing:.3px;
+    }
+    .subtitle{
+      color:var(--muted);
+      font-size:.95rem;
+      margin-top:6px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:#fff;
+      border:1px solid var(--border);
+      padding:10px 14px;
+      border-radius:999px;
+      box-shadow:var(--shadow);
+      font-size:.92rem;
+    }
+    .screen{display:none}
+    .screen.active{display:block}
+    .hero{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:28px;
+      padding:24px;
+      box-shadow:var(--shadow);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:16px;
+      margin-top:20px;
+    }
+    .feature{
+      background:#f8fafc;
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .feature h3{margin:0;font-size:1.2rem}
+    .feature p{margin:0;color:var(--muted);line-height:1.7}
+    .btn{
+      border:none;
+      background:var(--primary);
+      color:#fff;
+      border-radius:16px;
+      padding:12px 16px;
+      font-size:1rem;
+      font-weight:700;
+      cursor:pointer;
+      transition:transform .08s ease, opacity .2s ease, background .2s ease;
+    }
+    .btn:hover{opacity:.94}
+    .btn:active{transform:translateY(1px)}
+    .btn.secondary{
+      background:#fff;
+      color:var(--text);
+      border:1px solid var(--border);
+    }
+    .btn.soft{
+      background:var(--primary-2);
+      color:#1d4ed8;
+    }
+    .btn.warn{
+      background:#fff7ed;
+      color:#c2410c;
+      border:1px solid #fed7aa;
+    }
+    .btn.good{background:#dcfce7;color:#166534}
+    .btn.bad{background:#fee2e2;color:#991b1b}
+    .btn.small{padding:9px 12px;font-size:.94rem;border-radius:14px}
+    .btn[disabled]{opacity:.5;cursor:not-allowed}
+    .toolbar{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin:14px 0 18px;
+    }
+    .panel{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .stats{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:14px;
+    }
+    .stat{
+      padding:10px 12px;
+      border-radius:16px;
+      background:#f8fafc;
+      border:1px solid var(--border);
+      color:#334155;
+      font-size:.95rem;
+    }
+    .flashcard{
+      min-height:320px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:20px;
+      cursor:pointer;
+      user-select:none;
+      background:
+        radial-gradient(circle at top right,#eff6ff 0,#ffffff 40%),
+        linear-gradient(180deg,#fff,#fbfdff);
+    }
+    .flashcard .inner{
+      max-width:90%;
+    }
+    .flashcard .word{
+      font-size:clamp(2rem,6vw,3.6rem);
+      font-weight:800;
+      word-break:break-word;
+    }
+    .flashcard .pos{
+      margin-top:10px;
+      color:#2563eb;
+      font-weight:700;
+      font-size:1rem;
+    }
+    .flashcard .meaning{
+      margin-top:18px;
+      font-size:clamp(1.5rem,4vw,2.2rem);
+      color:#0f172a;
+      font-weight:700;
+      line-height:1.5;
+    }
+    .flashcard .hint{
+      margin-top:16px;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+    .quiz-card{
+      padding:24px;
+    }
+    .progress{
+      height:12px;
+      background:#e5e7eb;
+      border-radius:999px;
+      overflow:hidden;
+      margin:12px 0 20px;
+    }
+    .progress > div{
+      height:100%;
+      background:linear-gradient(90deg,#2563eb,#60a5fa);
+      width:0%;
+      transition:width .25s ease;
+    }
+    .question-meta{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      color:var(--muted);
+      margin-bottom:10px;
+    }
+    .question-title{
+      font-size:clamp(1.8rem,5vw,2.8rem);
+      font-weight:800;
+      margin:10px 0 18px;
+      text-align:center;
+      word-break:break-word;
+    }
+    .options{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+    }
+    .option{
+      width:100%;
+      text-align:left;
+      padding:16px 18px;
+      border-radius:18px;
+      border:1px solid var(--border);
+      background:#fff;
+      font-size:1rem;
+      cursor:pointer;
+      transition:border-color .15s ease, transform .06s ease, background .15s ease;
+    }
+    .option:hover{border-color:#93c5fd}
+    .option:active{transform:translateY(1px)}
+    .option.correct{background:#ecfdf5;border-color:#86efac}
+    .option.wrong{background:#fef2f2;border-color:#fca5a5}
+    .result{
+      text-align:center;
+      padding:28px 18px;
+    }
+    .score{
+      font-size:clamp(2rem,6vw,3.2rem);
+      font-weight:900;
+      color:#111827;
+      margin:10px 0;
+    }
+    .note{color:var(--muted);line-height:1.8}
+    .list{
+      margin-top:20px;
+      display:grid;
+      gap:10px;
+    }
+    .mistake-item{
+      padding:14px 16px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background:#fff;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .switch{
+      display:inline-flex;
+      padding:4px;
+      background:#eff6ff;
+      border-radius:999px;
+      gap:4px;
+    }
+    .switch button{
+      border:none;
+      background:transparent;
+      padding:10px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:700;
+      color:#1d4ed8;
+    }
+    .switch button.active{
+      background:#fff;
+      box-shadow:0 2px 8px rgba(37,99,235,.15);
+    }
+    .footer-tip{
+      text-align:center;
+      color:var(--muted);
+      font-size:.92rem;
+      margin-top:18px;
+      line-height:1.7;
+    }
+    .hidden{display:none !important}
+    @media (max-width:640px){
+      .flashcard{min-height:280px}
+      .hero{padding:18px}
+      .panel{padding:14px}
+      .quiz-card{padding:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <div class="title">國中英文 2000 單字練習</div>
+        <div class="subtitle">字卡、發音、50 題隨機測驗、不熟單字練習，一個網站就夠用。</div>
+      </div>
+      <div class="pill" id="wordCountPill">載入中…</div>
+    </div>
+
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div style="font-size:1.05rem; line-height:1.9;">
+          這個網站適合學生回家自行練習，也適合老師直接貼到 LINE 班群。<br>
+          支援手機、平板、電腦；不用安裝 App。
+        </div>
+
+        <div class="grid">
+          <div class="feature">
+            <h3>字卡模式</h3>
+            <p>點一下翻牌，練英文對中文。可切換隨機、上一個、下一個，也能標記「不熟單字」。</p>
+            <button class="btn" onclick="showScreen('flashcardScreen')">開始字卡練習</button>
+          </div>
+
+          <div class="feature">
+            <h3>50 題隨機測驗</h3>
+            <p>每次自動抽題、四選一，答完立即出成績。可切換英 → 中或中 → 英。</p>
+            <button class="btn soft" onclick="startQuiz(); showScreen('quizScreen')">開始 50 題測驗</button>
+          </div>
+
+          <div class="feature">
+            <h3>只練不熟單字</h3>
+            <p>學生在字卡中按下「⭐ 不熟」，系統會記住，下次能專練不熟單字。</p>
+            <button class="btn warn" onclick="startWeakMode()">開始不熟單字</button>
+          </div>
+        </div>
+
+        <div class="footer-tip">
+          提醒：發音功能使用瀏覽器語音，電腦與手機大多都能正常使用。
+        </div>
+      </div>
+    </section>
+
+    <section id="flashcardScreen" class="screen">
+      <div class="toolbar">
+        <button class="btn secondary small" onclick="showScreen('homeScreen')">← 回首頁</button>
+        <button class="btn secondary small" onclick="toggleCard()">翻牌</button>
+        <button class="btn secondary small" onclick="speakCurrent()">🔊 發音</button>
+        <button class="btn warn small" id="weakBtn" onclick="toggleWeakCurrent()">⭐ 不熟</button>
+        <button class="btn good small hidden" id="weakOnlyTag">目前只練不熟單字</button>
+      </div>
+
+      <div class="panel">
+        <div class="stats">
+          <div class="stat" id="flashcardProgress">第 1 / 1 個</div>
+          <div class="stat" id="flashcardMode">全部單字</div>
+          <div class="stat" id="weakCountStat">不熟單字：0</div>
+        </div>
+
+        <div class="flashcard" onclick="toggleCard()">
+          <div class="inner">
+            <div class="word" id="cardWord">Loading...</div>
+            <div class="pos" id="cardPos"></div>
+            <div class="meaning hidden" id="cardMeaning"></div>
+            <div class="hint" id="cardHint">點卡片可翻牌</div>
+          </div>
+        </div>
+
+        <div class="toolbar" style="justify-content:center; margin-top:18px;">
+          <button class="btn secondary" onclick="prevCard()">⬅ 上一個</button>
+          <button class="btn soft" onclick="randomCard()">🔀 隨機</button>
+          <button class="btn secondary" onclick="nextCard()">➡ 下一個</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="screen">
+      <div class="toolbar">
+        <button class="btn secondary small" onclick="showScreen('homeScreen')">← 回首頁</button>
+        <div class="switch">
+          <button id="modeEnZh" class="active" onclick="setQuizDirection('en-zh')">英 → 中</button>
+          <button id="modeZhEn" onclick="setQuizDirection('zh-en')">中 → 英</button>
+        </div>
+        <button class="btn soft small" onclick="startQuiz()">重新出題</button>
+      </div>
+
+      <div class="panel quiz-card" id="quizPanel">
+        <div class="question-meta">
+          <div id="quizCounter">Question 1 / 50</div>
+          <div id="quizScoreNow">目前得分：0</div>
+        </div>
+        <div class="progress"><div id="quizProgressBar"></div></div>
+        <div class="question-title" id="quizPrompt">Loading...</div>
+        <div class="options" id="optionsBox"></div>
+      </div>
+
+      <div class="panel result hidden" id="quizResult">
+        <div style="font-size:1.1rem; color:var(--muted);">測驗完成</div>
+        <div class="score" id="finalScore">0 / 50</div>
+        <div class="note" id="finalRate">正確率：0%</div>
+
+        <div class="toolbar" style="justify-content:center; margin-top:20px;">
+          <button class="btn" onclick="startQuiz()">再測一次</button>
+        </div>
+
+        <div id="mistakeBox" class="list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script id="embeddedWords" type="application/json">
+[
+  {
+    "word": "able",
+    "pos": "adj.",
+    "meaning": "有能力的"
+  },
+  {
+    "word": "about",
+    "pos": "prep.",
+    "meaning": "有關"
+  },
+  {
+    "word": "above",
+    "pos": "adv.",
+    "meaning": "在上方"
+  },
+  {
+    "word": "abroad",
+    "pos": "adv.",
+    "meaning": "在國外"
+  },
+  {
+    "word": "absent",
+    "pos": "adj.",
+    "meaning": "缺席的"
+  },
+  {
+    "word": "accept",
+    "pos": "v.",
+    "meaning": "接受"
+  },
+  {
+    "word": "accident",
+    "pos": "n.",
+    "meaning": "意外"
+  },
+  {
+    "word": "across",
+    "pos": "prep.",
+    "meaning": "在…對面"
+  },
+  {
+    "word": "act",
+    "pos": "n.",
+    "meaning": "行為"
+  },
+  {
+    "word": "action",
+    "pos": "n.",
+    "meaning": "活動"
+  },
+  {
+    "word": "active",
+    "pos": "adj.",
+    "meaning": "積極的"
+  },
+  {
+    "word": "activity",
+    "pos": "n.",
+    "meaning": "活動"
+  },
+  {
+    "word": "actor",
+    "pos": "n.",
+    "meaning": "男演員"
+  },
+  {
+    "word": "actress",
+    "pos": "n.",
+    "meaning": "女演員"
+  },
+  {
+    "word": "actually",
+    "pos": "adv.",
+    "meaning": "確實"
+  },
+  {
+    "word": "add",
+    "pos": "v.",
+    "meaning": "增加"
+  },
+  {
+    "word": "address",
+    "pos": "n.",
+    "meaning": "地址"
+  },
+  {
+    "word": "admire",
+    "pos": "v.",
+    "meaning": "欽佩"
+  },
+  {
+    "word": "adult",
+    "pos": "n.",
+    "meaning": "成人"
+  },
+  {
+    "word": "advertisement",
+    "pos": "n.",
+    "meaning": "廣告"
+  },
+  {
+    "word": "advice",
+    "pos": "n.",
+    "meaning": "勸告"
+  },
+  {
+    "word": "advise",
+    "pos": "v.",
+    "meaning": "勸告"
+  },
+  {
+    "word": "affect",
+    "pos": "v.",
+    "meaning": "影響"
+  },
+  {
+    "word": "afraid",
+    "pos": "adj.",
+    "meaning": "害怕的"
+  },
+  {
+    "word": "after",
+    "pos": "conj.",
+    "meaning": "在…之後"
+  },
+  {
+    "word": "afternoon",
+    "pos": "n.",
+    "meaning": "下午"
+  },
+  {
+    "word": "again",
+    "pos": "adv.",
+    "meaning": "再度"
+  },
+  {
+    "word": "against",
+    "pos": "prep.",
+    "meaning": "靠著"
+  },
+  {
+    "word": "age",
+    "pos": "n.",
+    "meaning": "年齡"
+  },
+  {
+    "word": "ago",
+    "pos": "adv.",
+    "meaning": "…之前"
+  },
+  {
+    "word": "agree",
+    "pos": "v.",
+    "meaning": "同意"
+  },
+  {
+    "word": "ahead",
+    "pos": "adv.",
+    "meaning": "向前"
+  },
+  {
+    "word": "aim",
+    "pos": "n.",
+    "meaning": "目標"
+  },
+  {
+    "word": "air",
+    "pos": "n.",
+    "meaning": "空氣"
+  },
+  {
+    "word": "airplane",
+    "pos": "n.",
+    "meaning": "飛機"
+  },
+  {
+    "word": "airport",
+    "pos": "n.",
+    "meaning": "機場"
+  },
+  {
+    "word": "alarm",
+    "pos": "n.",
+    "meaning": "警報器"
+  },
+  {
+    "word": "album",
+    "pos": "n.",
+    "meaning": "相簿"
+  },
+  {
+    "word": "alike",
+    "pos": "adv.",
+    "meaning": "相同地"
+  },
+  {
+    "word": "alive",
+    "pos": "adj.",
+    "meaning": "活的"
+  },
+  {
+    "word": "all",
+    "pos": "adj.",
+    "meaning": "全部的"
+  },
+  {
+    "word": "allow",
+    "pos": "v.",
+    "meaning": "允許"
+  },
+  {
+    "word": "almost",
+    "pos": "adv.",
+    "meaning": "幾乎"
+  },
+  {
+    "word": "alone",
+    "pos": "adv.",
+    "meaning": "獨自地"
+  },
+  {
+    "word": "along",
+    "pos": "prep.",
+    "meaning": "沿著"
+  },
+  {
+    "word": "aloud",
+    "pos": "adv.",
+    "meaning": "大聲地"
+  },
+  {
+    "word": "already",
+    "pos": "adv.",
+    "meaning": "已經"
+  },
+  {
+    "word": "also",
+    "pos": "adv.",
+    "meaning": "也"
+  },
+  {
+    "word": "altogether",
+    "pos": "adv.",
+    "meaning": "總共"
+  },
+  {
+    "word": "always",
+    "pos": "adv.",
+    "meaning": "總是"
+  },
+  {
+    "word": "ambulance",
+    "pos": "n.",
+    "meaning": "救護車"
+  },
+  {
+    "word": "among",
+    "pos": "prep.",
+    "meaning": "在…之間"
+  },
+  {
+    "word": "ancient",
+    "pos": "adj.",
+    "meaning": "古代的"
+  },
+  {
+    "word": "angel",
+    "pos": "n.",
+    "meaning": "天使"
+  },
+  {
+    "word": "anger",
+    "pos": "n.",
+    "meaning": "憤怒"
+  },
+  {
+    "word": "angry",
+    "pos": "adj.",
+    "meaning": "生氣的"
+  },
+  {
+    "word": "ankle",
+    "pos": "n.",
+    "meaning": "腳踝"
+  },
+  {
+    "word": "animal",
+    "pos": "n.",
+    "meaning": "動物"
+  },
+  {
+    "word": "another",
+    "pos": "adj.",
+    "meaning": "另外的"
+  },
+  {
+    "word": "answer",
+    "pos": "n.",
+    "meaning": "答案"
+  },
+  {
+    "word": "ant",
+    "pos": "n.",
+    "meaning": "螞蟻"
+  },
+  {
+    "word": "any",
+    "pos": "adj.",
+    "meaning": "任何的"
+  },
+  {
+    "word": "anyone",
+    "pos": "pron.",
+    "meaning": "任何人"
+  },
+  {
+    "word": "anything",
+    "pos": "n.",
+    "meaning": "任何事物"
+  },
+  {
+    "word": "anywhere",
+    "pos": "adv.",
+    "meaning": "任何地方"
+  },
+  {
+    "word": "apartment",
+    "pos": "n.",
+    "meaning": "公寓"
+  },
+  {
+    "word": "apologize",
+    "pos": "v.",
+    "meaning": "道歉"
+  },
+  {
+    "word": "appear",
+    "pos": "v.",
+    "meaning": "出現"
+  },
+  {
+    "word": "apple",
+    "pos": "n.",
+    "meaning": "蘋果"
+  },
+  {
+    "word": "appreciate",
+    "pos": "v.",
+    "meaning": "欣賞"
+  },
+  {
+    "word": "April",
+    "pos": "n.",
+    "meaning": "四月"
+  },
+  {
+    "word": "area",
+    "pos": "n.",
+    "meaning": "地區"
+  },
+  {
+    "word": "argue",
+    "pos": "v.",
+    "meaning": "爭論"
+  },
+  {
+    "word": "arm",
+    "pos": "n.",
+    "meaning": "手臂"
+  },
+  {
+    "word": "armchair",
+    "pos": "n.",
+    "meaning": "扶手椅"
+  },
+  {
+    "word": "army",
+    "pos": "n.",
+    "meaning": "軍隊"
+  },
+  {
+    "word": "around",
+    "pos": "adv.",
+    "meaning": "在附近"
+  },
+  {
+    "word": "arrange",
+    "pos": "v.",
+    "meaning": "安排"
+  },
+  {
+    "word": "arrive",
+    "pos": "v.",
+    "meaning": "到達"
+  },
+  {
+    "word": "art",
+    "pos": "n.",
+    "meaning": "藝術"
+  },
+  {
+    "word": "artist",
+    "pos": "n.",
+    "meaning": "藝術家"
+  },
+  {
+    "word": "as",
+    "pos": "prep.",
+    "meaning": "像，如同"
+  },
+  {
+    "word": "ask",
+    "pos": "v.",
+    "meaning": "詢問"
+  },
+  {
+    "word": "asleep",
+    "pos": "adj.",
+    "meaning": "睡著的"
+  },
+  {
+    "word": "assistant",
+    "pos": "n.",
+    "meaning": "助手"
+  },
+  {
+    "word": "assume",
+    "pos": "v.",
+    "meaning": "假設"
+  },
+  {
+    "word": "attack",
+    "pos": "n.",
+    "meaning": "攻擊"
+  },
+  {
+    "word": "attention",
+    "pos": "n.",
+    "meaning": "注意力"
+  },
+  {
+    "word": "August",
+    "pos": "n.",
+    "meaning": "八月"
+  },
+  {
+    "word": "aunt",
+    "pos": "n.",
+    "meaning": "姑媽"
+  },
+  {
+    "word": "autumn",
+    "pos": "n.",
+    "meaning": "秋天"
+  },
+  {
+    "word": "available",
+    "pos": "adj.",
+    "meaning": "可獲得的"
+  },
+  {
+    "word": "avoid",
+    "pos": "v.",
+    "meaning": "避免"
+  },
+  {
+    "word": "away",
+    "pos": "adv.",
+    "meaning": "不在"
+  },
+  {
+    "word": "baby",
+    "pos": "n.",
+    "meaning": "嬰兒"
+  },
+  {
+    "word": "baby sitter",
+    "pos": "n.",
+    "meaning": "保母"
+  },
+  {
+    "word": "back",
+    "pos": "n.",
+    "meaning": "背部"
+  },
+  {
+    "word": "backward(s)",
+    "pos": "adv.",
+    "meaning": "向後地"
+  },
+  {
+    "word": "bad",
+    "pos": "adj.",
+    "meaning": "壞的"
+  },
+  {
+    "word": "badminton",
+    "pos": "n.",
+    "meaning": "羽毛球"
+  },
+  {
+    "word": "bag",
+    "pos": "n.",
+    "meaning": "袋子"
+  },
+  {
+    "word": "bake",
+    "pos": "v.",
+    "meaning": "烘烤"
+  },
+  {
+    "word": "bakery",
+    "pos": "n.",
+    "meaning": "麵包店"
+  },
+  {
+    "word": "balcony",
+    "pos": "n.",
+    "meaning": "陽臺"
+  },
+  {
+    "word": "ball",
+    "pos": "n.",
+    "meaning": "球"
+  },
+  {
+    "word": "balloon",
+    "pos": "n.",
+    "meaning": "氣球"
+  },
+  {
+    "word": "banana",
+    "pos": "n.",
+    "meaning": "香蕉"
+  },
+  {
+    "word": "band",
+    "pos": "n.",
+    "meaning": "樂團"
+  },
+  {
+    "word": "bank",
+    "pos": "n.",
+    "meaning": "銀行"
+  },
+  {
+    "word": "barbecue",
+    "pos": "v.",
+    "meaning": "火烤"
+  },
+  {
+    "word": "barber",
+    "pos": "n.",
+    "meaning": "理髮師"
+  },
+  {
+    "word": "bark",
+    "pos": "v.",
+    "meaning": "吠叫"
+  },
+  {
+    "word": "base",
+    "pos": "n.",
+    "meaning": "基礎"
+  },
+  {
+    "word": "baseball",
+    "pos": "n.",
+    "meaning": "棒球"
+  },
+  {
+    "word": "basement",
+    "pos": "n.",
+    "meaning": "地下室"
+  },
+  {
+    "word": "basic",
+    "pos": "adj.",
+    "meaning": "基礎的"
+  },
+  {
+    "word": "basket",
+    "pos": "n.",
+    "meaning": "籃子"
+  },
+  {
+    "word": "basketball",
+    "pos": "n.",
+    "meaning": "籃球"
+  },
+  {
+    "word": "bat",
+    "pos": "n.",
+    "meaning": "蝙蝠"
+  },
+  {
+    "word": "bath",
+    "pos": "n.",
+    "meaning": "沐浴"
+  },
+  {
+    "word": "bathe",
+    "pos": "v.",
+    "meaning": "沐浴"
+  },
+  {
+    "word": "bathroom",
+    "pos": "n.",
+    "meaning": "浴室"
+  },
+  {
+    "word": "beach",
+    "pos": "n.",
+    "meaning": "沙灘"
+  },
+  {
+    "word": "bean",
+    "pos": "n.",
+    "meaning": "豆子"
+  },
+  {
+    "word": "bear",
+    "pos": "n.",
+    "meaning": "熊"
+  },
+  {
+    "word": "beard",
+    "pos": "n.",
+    "meaning": "鬍鬚"
+  },
+  {
+    "word": "beat",
+    "pos": "v.",
+    "meaning": "拍打"
+  },
+  {
+    "word": "beautiful",
+    "pos": "adj.",
+    "meaning": "美麗的"
+  },
+  {
+    "word": "beauty",
+    "pos": "n.",
+    "meaning": "美貌"
+  },
+  {
+    "word": "because",
+    "pos": "conj.",
+    "meaning": "因為"
+  },
+  {
+    "word": "become",
+    "pos": "v.",
+    "meaning": "成為"
+  },
+  {
+    "word": "bed",
+    "pos": "n.",
+    "meaning": "床"
+  },
+  {
+    "word": "bedroom",
+    "pos": "n.",
+    "meaning": "臥室"
+  },
+  {
+    "word": "bee",
+    "pos": "n.",
+    "meaning": "蜜蜂"
+  },
+  {
+    "word": "beef",
+    "pos": "n.",
+    "meaning": "牛肉"
+  },
+  {
+    "word": "beer",
+    "pos": "n.",
+    "meaning": "啤酒"
+  },
+  {
+    "word": "before",
+    "pos": "conj.",
+    "meaning": "在…之前"
+  },
+  {
+    "word": "begin",
+    "pos": "v.",
+    "meaning": "開始"
+  },
+  {
+    "word": "beginner",
+    "pos": "n.",
+    "meaning": "初學者"
+  },
+  {
+    "word": "beginning",
+    "pos": "n.",
+    "meaning": "開始"
+  },
+  {
+    "word": "behave",
+    "pos": "v.",
+    "meaning": "表現"
+  },
+  {
+    "word": "behind",
+    "pos": "adv.",
+    "meaning": "在之後"
+  },
+  {
+    "word": "believe",
+    "pos": "v.",
+    "meaning": "相信"
+  },
+  {
+    "word": "bell",
+    "pos": "n.",
+    "meaning": "鈴"
+  },
+  {
+    "word": "belong",
+    "pos": "v.",
+    "meaning": "屬於"
+  },
+  {
+    "word": "below",
+    "pos": "adv.",
+    "meaning": "在下面"
+  },
+  {
+    "word": "belt",
+    "pos": "n.",
+    "meaning": "皮帶"
+  },
+  {
+    "word": "bench",
+    "pos": "n.",
+    "meaning": "長凳"
+  },
+  {
+    "word": "besides",
+    "pos": "adv.",
+    "meaning": "此外"
+  },
+  {
+    "word": "between",
+    "pos": "prep.",
+    "meaning": "在…之間"
+  },
+  {
+    "word": "beyond",
+    "pos": "prep.",
+    "meaning": "超出"
+  },
+  {
+    "word": "bicycle",
+    "pos": "n.",
+    "meaning": "腳踏車"
+  },
+  {
+    "word": "big",
+    "pos": "adj.",
+    "meaning": "大的"
+  },
+  {
+    "word": "bill",
+    "pos": "n.",
+    "meaning": "帳單；鈔票"
+  },
+  {
+    "word": "biology",
+    "pos": "n.",
+    "meaning": "生物學"
+  },
+  {
+    "word": "bird",
+    "pos": "n.",
+    "meaning": "鳥"
+  },
+  {
+    "word": "birthday",
+    "pos": "n.",
+    "meaning": "生日"
+  },
+  {
+    "word": "bite",
+    "pos": "v.",
+    "meaning": "咬"
+  },
+  {
+    "word": "bitter",
+    "pos": "adj.",
+    "meaning": "痛苦的"
+  },
+  {
+    "word": "black",
+    "pos": "adj.",
+    "meaning": "黑的"
+  },
+  {
+    "word": "blackboard",
+    "pos": "n.",
+    "meaning": "黑板"
+  },
+  {
+    "word": "blame",
+    "pos": "v.",
+    "meaning": "責怪"
+  },
+  {
+    "word": "blank",
+    "pos": "adj.",
+    "meaning": "空白的"
+  },
+  {
+    "word": "blanket",
+    "pos": "n.",
+    "meaning": "毯子"
+  },
+  {
+    "word": "blind",
+    "pos": "adj.",
+    "meaning": "失明的"
+  },
+  {
+    "word": "block",
+    "pos": "n.",
+    "meaning": "街區"
+  },
+  {
+    "word": "blood",
+    "pos": "n.",
+    "meaning": "血"
+  },
+  {
+    "word": "bloody",
+    "pos": "adj.",
+    "meaning": "血腥的"
+  },
+  {
+    "word": "blow",
+    "pos": "v.",
+    "meaning": "吹"
+  },
+  {
+    "word": "blue",
+    "pos": "adj.",
+    "meaning": "藍的"
+  },
+  {
+    "word": "boat",
+    "pos": "n.",
+    "meaning": "船"
+  },
+  {
+    "word": "body",
+    "pos": "n.",
+    "meaning": "身體"
+  },
+  {
+    "word": "boil",
+    "pos": "v.",
+    "meaning": "燒開"
+  },
+  {
+    "word": "bomb",
+    "pos": "n.",
+    "meaning": "炸彈"
+  },
+  {
+    "word": "bone",
+    "pos": "n.",
+    "meaning": "骨頭"
+  },
+  {
+    "word": "book",
+    "pos": "n.",
+    "meaning": "書"
+  },
+  {
+    "word": "bookcase",
+    "pos": "n.",
+    "meaning": "書櫥"
+  },
+  {
+    "word": "bored",
+    "pos": "adj.",
+    "meaning": "厭倦的"
+  },
+  {
+    "word": "born",
+    "pos": "adj.",
+    "meaning": "天生的"
+  },
+  {
+    "word": "borrow",
+    "pos": "v.",
+    "meaning": "借"
+  },
+  {
+    "word": "boss",
+    "pos": "n.",
+    "meaning": "老闆"
+  },
+  {
+    "word": "both",
+    "pos": "pron.",
+    "meaning": "兩者"
+  },
+  {
+    "word": "bother",
+    "pos": "v.",
+    "meaning": "使煩惱"
+  },
+  {
+    "word": "bottle",
+    "pos": "n.",
+    "meaning": "瓶子"
+  },
+  {
+    "word": "bottom",
+    "pos": "n.",
+    "meaning": "底部"
+  },
+  {
+    "word": "bow",
+    "pos": "n.",
+    "meaning": "弓"
+  },
+  {
+    "word": "bowl",
+    "pos": "n.",
+    "meaning": "碗"
+  },
+  {
+    "word": "bowling",
+    "pos": "n.",
+    "meaning": "保齡球"
+  },
+  {
+    "word": "box",
+    "pos": "n.",
+    "meaning": "箱子"
+  },
+  {
+    "word": "boy",
+    "pos": "n.",
+    "meaning": "男孩"
+  },
+  {
+    "word": "brain",
+    "pos": "n.",
+    "meaning": "腦"
+  },
+  {
+    "word": "branch",
+    "pos": "n.",
+    "meaning": "分店"
+  },
+  {
+    "word": "brand",
+    "pos": "n.",
+    "meaning": "品牌"
+  },
+  {
+    "word": "brave",
+    "pos": "adj.",
+    "meaning": "勇敢的"
+  },
+  {
+    "word": "bread",
+    "pos": "n.",
+    "meaning": "麵包"
+  },
+  {
+    "word": "break",
+    "pos": "v.",
+    "meaning": "弄壞"
+  },
+  {
+    "word": "breakfast",
+    "pos": "n.",
+    "meaning": "早餐"
+  },
+  {
+    "word": "brick",
+    "pos": "n.",
+    "meaning": "磚塊"
+  },
+  {
+    "word": "bridge",
+    "pos": "n.",
+    "meaning": "橋"
+  },
+  {
+    "word": "brief",
+    "pos": "adj.",
+    "meaning": "短暫的"
+  },
+  {
+    "word": "bright",
+    "pos": "adj.",
+    "meaning": "明亮的"
+  },
+  {
+    "word": "bring",
+    "pos": "v.",
+    "meaning": "帶來"
+  },
+  {
+    "word": "broad",
+    "pos": "adj.",
+    "meaning": "寬闊的"
+  },
+  {
+    "word": "broadcast",
+    "pos": "v.",
+    "meaning": "廣播"
+  },
+  {
+    "word": "brother",
+    "pos": "n.",
+    "meaning": "兄弟"
+  },
+  {
+    "word": "brown",
+    "pos": "adj.",
+    "meaning": "棕色的"
+  },
+  {
+    "word": "brunch",
+    "pos": "n.",
+    "meaning": "早午餐"
+  },
+  {
+    "word": "brush",
+    "pos": "n.",
+    "meaning": "刷子"
+  },
+  {
+    "word": "bucket",
+    "pos": "n.",
+    "meaning": "桶子"
+  },
+  {
+    "word": "buffet",
+    "pos": "n.",
+    "meaning": "自助餐"
+  },
+  {
+    "word": "bug",
+    "pos": "n.",
+    "meaning": "昆蟲"
+  },
+  {
+    "word": "build",
+    "pos": "v.",
+    "meaning": "建造"
+  },
+  {
+    "word": "building",
+    "pos": "n.",
+    "meaning": "建築物"
+  },
+  {
+    "word": "bun",
+    "pos": "n.",
+    "meaning": "圓麵包"
+  },
+  {
+    "word": "bundle",
+    "pos": "n.",
+    "meaning": "(一)包，束"
+  },
+  {
+    "word": "burn",
+    "pos": "v.",
+    "meaning": "燒"
+  },
+  {
+    "word": "burst",
+    "pos": "v.",
+    "meaning": "爆裂"
+  },
+  {
+    "word": "bus",
+    "pos": "n.",
+    "meaning": "公車"
+  },
+  {
+    "word": "business",
+    "pos": "n.",
+    "meaning": "商業"
+  },
+  {
+    "word": "businessman",
+    "pos": "n.",
+    "meaning": "商人"
+  },
+  {
+    "word": "busy",
+    "pos": "adj.",
+    "meaning": "忙碌的"
+  },
+  {
+    "word": "but",
+    "pos": "conj.",
+    "meaning": "但是"
+  },
+  {
+    "word": "butter",
+    "pos": "n.",
+    "meaning": "奶油"
+  },
+  {
+    "word": "butterfly",
+    "pos": "n.",
+    "meaning": "蝴蝶"
+  },
+  {
+    "word": "button",
+    "pos": "n.",
+    "meaning": "鈕扣"
+  },
+  {
+    "word": "buy",
+    "pos": "v.",
+    "meaning": "買"
+  },
+  {
+    "word": "by",
+    "pos": "prep.",
+    "meaning": "沿；用…方法"
+  },
+  {
+    "word": "cabbage",
+    "pos": "n.",
+    "meaning": "甘藍菜"
+  },
+  {
+    "word": "cable",
+    "pos": "n.",
+    "meaning": "電纜"
+  },
+  {
+    "word": "cafeteria",
+    "pos": "n.",
+    "meaning": "自助餐廳"
+  },
+  {
+    "word": "cage",
+    "pos": "n.",
+    "meaning": "鳥籠"
+  },
+  {
+    "word": "cake",
+    "pos": "n.",
+    "meaning": "蛋糕"
+  },
+  {
+    "word": "calendar",
+    "pos": "n.",
+    "meaning": "日曆"
+  },
+  {
+    "word": "call",
+    "pos": "n.",
+    "meaning": "呼叫"
+  },
+  {
+    "word": "calm",
+    "pos": "adj.",
+    "meaning": "平靜的"
+  },
+  {
+    "word": "camera",
+    "pos": "n.",
+    "meaning": "照相機"
+  },
+  {
+    "word": "camp",
+    "pos": "v.",
+    "meaning": "紮營"
+  },
+  {
+    "word": "campus",
+    "pos": "n.",
+    "meaning": "校園"
+  },
+  {
+    "word": "can",
+    "pos": "aux.",
+    "meaning": "能夠"
+  },
+  {
+    "word": "cancel",
+    "pos": "v.",
+    "meaning": "取消"
+  },
+  {
+    "word": "cancer",
+    "pos": "n.",
+    "meaning": "癌症"
+  },
+  {
+    "word": "candle",
+    "pos": "n.",
+    "meaning": "蠟燭"
+  },
+  {
+    "word": "candy",
+    "pos": "n.",
+    "meaning": "糖果"
+  },
+  {
+    "word": "cap",
+    "pos": "n.",
+    "meaning": "帽子"
+  },
+  {
+    "word": "captain",
+    "pos": "n.",
+    "meaning": "隊長"
+  },
+  {
+    "word": "car",
+    "pos": "n.",
+    "meaning": "車子"
+  },
+  {
+    "word": "card",
+    "pos": "n.",
+    "meaning": "卡片"
+  },
+  {
+    "word": "care",
+    "pos": "v.",
+    "meaning": "關心"
+  },
+  {
+    "word": "careful",
+    "pos": "adj.",
+    "meaning": "小心的"
+  },
+  {
+    "word": "careless",
+    "pos": "adj.",
+    "meaning": "粗心的"
+  },
+  {
+    "word": "carpet",
+    "pos": "n.",
+    "meaning": "地毯"
+  },
+  {
+    "word": "carrot",
+    "pos": "n.",
+    "meaning": "胡蘿蔔"
+  },
+  {
+    "word": "carry",
+    "pos": "v.",
+    "meaning": "拿，運送"
+  },
+  {
+    "word": "cartoon",
+    "pos": "n.",
+    "meaning": "卡通"
+  },
+  {
+    "word": "case",
+    "pos": "n.",
+    "meaning": "例子"
+  },
+  {
+    "word": "cash",
+    "pos": "n.",
+    "meaning": "現金"
+  },
+  {
+    "word": "cassette",
+    "pos": "n.",
+    "meaning": "卡帶"
+  },
+  {
+    "word": "castle",
+    "pos": "n.",
+    "meaning": "城堡"
+  },
+  {
+    "word": "cat",
+    "pos": "n.",
+    "meaning": "貓"
+  },
+  {
+    "word": "catch",
+    "pos": "v.",
+    "meaning": "追捕"
+  },
+  {
+    "word": "cause",
+    "pos": "v.",
+    "meaning": "導致"
+  },
+  {
+    "word": "ceiling",
+    "pos": "n.",
+    "meaning": "天花板"
+  },
+  {
+    "word": "celebrate",
+    "pos": "v.",
+    "meaning": "慶祝"
+  },
+  {
+    "word": "cell",
+    "pos": "n.",
+    "meaning": "細胞"
+  },
+  {
+    "word": "cent",
+    "pos": "n.",
+    "meaning": "分"
+  },
+  {
+    "word": "center",
+    "pos": "n.",
+    "meaning": "中央"
+  },
+  {
+    "word": "centimeter",
+    "pos": "n.",
+    "meaning": "公分"
+  },
+  {
+    "word": "central",
+    "pos": "adj.",
+    "meaning": "中央的"
+  },
+  {
+    "word": "century",
+    "pos": "n.",
+    "meaning": "世紀"
+  },
+  {
+    "word": "cereal",
+    "pos": "n.",
+    "meaning": "穀類食物"
+  },
+  {
+    "word": "certain",
+    "pos": "adj.",
+    "meaning": "確實的"
+  },
+  {
+    "word": "chair",
+    "pos": "n.",
+    "meaning": "椅子"
+  },
+  {
+    "word": "chalk",
+    "pos": "n.",
+    "meaning": "粉筆"
+  },
+  {
+    "word": "chance",
+    "pos": "n.",
+    "meaning": "機會"
+  },
+  {
+    "word": "change",
+    "pos": "v.",
+    "meaning": "改變"
+  },
+  {
+    "word": "channel",
+    "pos": "n.",
+    "meaning": "電視臺"
+  },
+  {
+    "word": "character",
+    "pos": "n.",
+    "meaning": "性格"
+  },
+  {
+    "word": "charge",
+    "pos": "v.",
+    "meaning": "收費"
+  },
+  {
+    "word": "chart",
+    "pos": "n.",
+    "meaning": "圖表"
+  },
+  {
+    "word": "chase",
+    "pos": "v.",
+    "meaning": "追趕"
+  },
+  {
+    "word": "cheap",
+    "pos": "adj.",
+    "meaning": "便宜的"
+  },
+  {
+    "word": "cheat",
+    "pos": "v.",
+    "meaning": "欺騙"
+  },
+  {
+    "word": "check",
+    "pos": "v.",
+    "meaning": "檢查"
+  },
+  {
+    "word": "cheer",
+    "pos": "v.",
+    "meaning": "歡呼"
+  },
+  {
+    "word": "cheese",
+    "pos": "n.",
+    "meaning": "起司"
+  },
+  {
+    "word": "chemical",
+    "pos": "adj.",
+    "meaning": "化學的"
+  },
+  {
+    "word": "chess",
+    "pos": "n.",
+    "meaning": "西洋棋"
+  },
+  {
+    "word": "chicken",
+    "pos": "n.",
+    "meaning": "雞"
+  },
+  {
+    "word": "chief",
+    "pos": "n.",
+    "meaning": "首領"
+  },
+  {
+    "word": "child",
+    "pos": "n.",
+    "meaning": "小孩"
+  },
+  {
+    "word": "childish",
+    "pos": "adj.",
+    "meaning": "幼稚的"
+  },
+  {
+    "word": "childlike",
+    "pos": "adj.",
+    "meaning": "天真的"
+  },
+  {
+    "word": "chin",
+    "pos": "n.",
+    "meaning": "下巴"
+  },
+  {
+    "word": "chocolate",
+    "pos": "n.",
+    "meaning": "巧克力"
+  },
+  {
+    "word": "choice",
+    "pos": "n.",
+    "meaning": "選擇"
+  },
+  {
+    "word": "choose",
+    "pos": "v.",
+    "meaning": "選擇"
+  },
+  {
+    "word": "chopstick",
+    "pos": "n.",
+    "meaning": "筷子"
+  },
+  {
+    "word": "Christmas",
+    "pos": "n.",
+    "meaning": "耶誕節"
+  },
+  {
+    "word": "chubby",
+    "pos": "adj.",
+    "meaning": "豐滿的"
+  },
+  {
+    "word": "church",
+    "pos": "n.",
+    "meaning": "教堂"
+  },
+  {
+    "word": "claim",
+    "pos": "v.",
+    "meaning": "主張"
+  },
+  {
+    "word": "circle",
+    "pos": "n.",
+    "meaning": "圓圈"
+  },
+  {
+    "word": "city",
+    "pos": "n.",
+    "meaning": "城市"
+  },
+  {
+    "word": "clap",
+    "pos": "v.",
+    "meaning": "拍(手)"
+  },
+  {
+    "word": "class",
+    "pos": "n.",
+    "meaning": "班級"
+  },
+  {
+    "word": "classic",
+    "pos": "adj.",
+    "meaning": "古典的"
+  },
+  {
+    "word": "classmate",
+    "pos": "n.",
+    "meaning": "同學"
+  },
+  {
+    "word": "classroom",
+    "pos": "n.",
+    "meaning": "班級"
+  },
+  {
+    "word": "clay",
+    "pos": "n.",
+    "meaning": "黏土"
+  },
+  {
+    "word": "clean",
+    "pos": "adj.",
+    "meaning": "乾淨的"
+  },
+  {
+    "word": "clear",
+    "pos": "adj.",
+    "meaning": "清楚的"
+  },
+  {
+    "word": "clerk",
+    "pos": "n.",
+    "meaning": "店員"
+  },
+  {
+    "word": "clever",
+    "pos": "adj.",
+    "meaning": "聰明的"
+  },
+  {
+    "word": "climate",
+    "pos": "n.",
+    "meaning": "氣候"
+  },
+  {
+    "word": "climb",
+    "pos": "v.",
+    "meaning": "攀爬"
+  },
+  {
+    "word": "clock",
+    "pos": "n.",
+    "meaning": "時鐘"
+  },
+  {
+    "word": "close",
+    "pos": "v.",
+    "meaning": "關"
+  },
+  {
+    "word": "closet",
+    "pos": "n.",
+    "meaning": "櫥櫃"
+  },
+  {
+    "word": "clothes",
+    "pos": "n.",
+    "meaning": "衣服"
+  },
+  {
+    "word": "cloud",
+    "pos": "n.",
+    "meaning": "雲"
+  },
+  {
+    "word": "club",
+    "pos": "n.",
+    "meaning": "俱樂部"
+  },
+  {
+    "word": "coach",
+    "pos": "n.",
+    "meaning": "教練"
+  },
+  {
+    "word": "coast",
+    "pos": "n.",
+    "meaning": "海岸"
+  },
+  {
+    "word": "coat",
+    "pos": "n.",
+    "meaning": "大衣"
+  },
+  {
+    "word": "cockroach",
+    "pos": "n.",
+    "meaning": "蟑螂"
+  },
+  {
+    "word": "coffee",
+    "pos": "n.",
+    "meaning": "咖啡"
+  },
+  {
+    "word": "coin",
+    "pos": "n.",
+    "meaning": "硬幣"
+  },
+  {
+    "word": "coke",
+    "pos": "n.",
+    "meaning": "可樂"
+  },
+  {
+    "word": "cold",
+    "pos": "adj.",
+    "meaning": "冷的"
+  },
+  {
+    "word": "collect",
+    "pos": "v.",
+    "meaning": "收集"
+  },
+  {
+    "word": "college",
+    "pos": "n.",
+    "meaning": "大學"
+  },
+  {
+    "word": "color",
+    "pos": "n.",
+    "meaning": "顏色"
+  },
+  {
+    "word": "colorful",
+    "pos": "adj.",
+    "meaning": "多采多姿的"
+  },
+  {
+    "word": "comb",
+    "pos": "n.",
+    "meaning": "梳子"
+  },
+  {
+    "word": "come",
+    "pos": "v.",
+    "meaning": "來"
+  },
+  {
+    "word": "comfortable",
+    "pos": "adj.",
+    "meaning": "舒服的"
+  },
+  {
+    "word": "command",
+    "pos": "v.",
+    "meaning": "命令"
+  },
+  {
+    "word": "comment",
+    "pos": "n.",
+    "meaning": "意見"
+  },
+  {
+    "word": "common",
+    "pos": "adj.",
+    "meaning": "共同的"
+  },
+  {
+    "word": "company",
+    "pos": "n.",
+    "meaning": "公司"
+  },
+  {
+    "word": "compare",
+    "pos": "v.",
+    "meaning": "比較"
+  },
+  {
+    "word": "complain",
+    "pos": "v.",
+    "meaning": "抱怨"
+  },
+  {
+    "word": "complaint",
+    "pos": "n.",
+    "meaning": "抱怨"
+  },
+  {
+    "word": "complete",
+    "pos": "adj.",
+    "meaning": "完整的"
+  },
+  {
+    "word": "computer",
+    "pos": "n.",
+    "meaning": "電腦"
+  },
+  {
+    "word": "concern",
+    "pos": "n.",
+    "meaning": "擔心"
+  },
+  {
+    "word": "confident",
+    "pos": "adj.",
+    "meaning": "有自信的"
+  },
+  {
+    "word": "conflict",
+    "pos": "n.",
+    "meaning": "衝突"
+  },
+  {
+    "word": "confuse",
+    "pos": "v.",
+    "meaning": "使迷惑"
+  },
+  {
+    "word": "congratulation",
+    "pos": "n.",
+    "meaning": "道賀"
+  },
+  {
+    "word": "connect",
+    "pos": "v.",
+    "meaning": "連接"
+  },
+  {
+    "word": "consider",
+    "pos": "v.",
+    "meaning": "考慮"
+  },
+  {
+    "word": "considerate",
+    "pos": "adj.",
+    "meaning": "體貼的"
+  },
+  {
+    "word": "contact",
+    "pos": "v.",
+    "meaning": "聯絡"
+  },
+  {
+    "word": "continue",
+    "pos": "v.",
+    "meaning": "使繼續"
+  },
+  {
+    "word": "contract",
+    "pos": "n.",
+    "meaning": "合約"
+  },
+  {
+    "word": "control",
+    "pos": "v.",
+    "meaning": "控制"
+  },
+  {
+    "word": "convenient",
+    "pos": "adj.",
+    "meaning": "方便的"
+  },
+  {
+    "word": "conversation",
+    "pos": "n.",
+    "meaning": "對話"
+  },
+  {
+    "word": "cook",
+    "pos": "v.",
+    "meaning": "煮"
+  },
+  {
+    "word": "cookie",
+    "pos": "n.",
+    "meaning": "點心"
+  },
+  {
+    "word": "cool",
+    "pos": "adj.",
+    "meaning": "涼的"
+  },
+  {
+    "word": "copy",
+    "pos": "v.",
+    "meaning": "複製"
+  },
+  {
+    "word": "corn",
+    "pos": "n.",
+    "meaning": "玉米"
+  },
+  {
+    "word": "corner",
+    "pos": "n.",
+    "meaning": "角落"
+  },
+  {
+    "word": "correct",
+    "pos": "adj.",
+    "meaning": "正確的"
+  },
+  {
+    "word": "cost",
+    "pos": "v.",
+    "meaning": "花費"
+  },
+  {
+    "word": "cotton",
+    "pos": "n.",
+    "meaning": "棉花"
+  },
+  {
+    "word": "couch",
+    "pos": "n.",
+    "meaning": "長沙發"
+  },
+  {
+    "word": "cough",
+    "pos": "v.",
+    "meaning": "咳嗽"
+  },
+  {
+    "word": "count",
+    "pos": "v.",
+    "meaning": "計數"
+  },
+  {
+    "word": "country",
+    "pos": "n.",
+    "meaning": "國家"
+  },
+  {
+    "word": "couple",
+    "pos": "n.",
+    "meaning": "一對"
+  },
+  {
+    "word": "courage",
+    "pos": "n.",
+    "meaning": "勇氣"
+  },
+  {
+    "word": "course",
+    "pos": "n.",
+    "meaning": "課程"
+  },
+  {
+    "word": "court",
+    "pos": "n.",
+    "meaning": "法院；球場"
+  },
+  {
+    "word": "cousin",
+    "pos": "n.",
+    "meaning": "表(堂)兄弟姊妹"
+  },
+  {
+    "word": "cover",
+    "pos": "v.",
+    "meaning": "覆蓋"
+  },
+  {
+    "word": "cow",
+    "pos": "n.",
+    "meaning": "母牛"
+  },
+  {
+    "word": "cowboy",
+    "pos": "n.",
+    "meaning": "牛仔"
+  },
+  {
+    "word": "crab",
+    "pos": "n.",
+    "meaning": "螃蟹"
+  },
+  {
+    "word": "crayon",
+    "pos": "n.",
+    "meaning": "蠟筆"
+  },
+  {
+    "word": "crazy",
+    "pos": "adj.",
+    "meaning": "瘋狂的"
+  },
+  {
+    "word": "cream",
+    "pos": "n.",
+    "meaning": "乳液"
+  },
+  {
+    "word": "create",
+    "pos": "v.",
+    "meaning": "創造"
+  },
+  {
+    "word": "crime",
+    "pos": "n.",
+    "meaning": "罪"
+  },
+  {
+    "word": "cross",
+    "pos": "v",
+    "meaning": "穿過"
+  },
+  {
+    "word": "crowd",
+    "pos": "n",
+    "meaning": "人群"
+  },
+  {
+    "word": "cruel",
+    "pos": "adj.",
+    "meaning": "殘忍的"
+  },
+  {
+    "word": "cry",
+    "pos": "v.",
+    "meaning": "哭"
+  },
+  {
+    "word": "culture",
+    "pos": "n.",
+    "meaning": "文化"
+  },
+  {
+    "word": "cup",
+    "pos": "n.",
+    "meaning": "杯子"
+  },
+  {
+    "word": "cure",
+    "pos": "n.",
+    "meaning": "治療"
+  },
+  {
+    "word": "curious",
+    "pos": "adj.",
+    "meaning": "好奇的"
+  },
+  {
+    "word": "current",
+    "pos": "adj.",
+    "meaning": "現在的"
+  },
+  {
+    "word": "curtain",
+    "pos": "n.",
+    "meaning": "窗簾"
+  },
+  {
+    "word": "curve",
+    "pos": "n.",
+    "meaning": "曲線"
+  },
+  {
+    "word": "custom",
+    "pos": "n.",
+    "meaning": "習慣"
+  },
+  {
+    "word": "customer",
+    "pos": "v.",
+    "meaning": "顧客"
+  },
+  {
+    "word": "cut",
+    "pos": "v.",
+    "meaning": "切割"
+  },
+  {
+    "word": "cute",
+    "pos": "adj.",
+    "meaning": "可愛的"
+  },
+  {
+    "word": "damage",
+    "pos": "v.",
+    "meaning": "損害"
+  },
+  {
+    "word": "dance",
+    "pos": "v.",
+    "meaning": "跳舞"
+  },
+  {
+    "word": "danger",
+    "pos": "n.",
+    "meaning": "危險"
+  },
+  {
+    "word": "dangerous",
+    "pos": "adj.",
+    "meaning": "危險的"
+  },
+  {
+    "word": "dark",
+    "pos": "adj.",
+    "meaning": "黑的"
+  },
+  {
+    "word": "data",
+    "pos": "n.",
+    "meaning": "資料"
+  },
+  {
+    "word": "date",
+    "pos": "n.",
+    "meaning": "日期"
+  },
+  {
+    "word": "daughter",
+    "pos": "n.",
+    "meaning": "女兒"
+  },
+  {
+    "word": "dawn",
+    "pos": "n.",
+    "meaning": "黎明"
+  },
+  {
+    "word": "day",
+    "pos": "n.",
+    "meaning": "一天"
+  },
+  {
+    "word": "dead",
+    "pos": "adj.",
+    "meaning": "死的"
+  },
+  {
+    "word": "deaf",
+    "pos": "adj.",
+    "meaning": "聾的"
+  },
+  {
+    "word": "deal",
+    "pos": "n.",
+    "meaning": "交易"
+  },
+  {
+    "word": "dear",
+    "pos": "adj.",
+    "meaning": "親愛的"
+  },
+  {
+    "word": "death",
+    "pos": "n.",
+    "meaning": "死亡"
+  },
+  {
+    "word": "debate",
+    "pos": "n.",
+    "meaning": "辯論"
+  },
+  {
+    "word": "December",
+    "pos": "n.",
+    "meaning": "十二月"
+  },
+  {
+    "word": "decide",
+    "pos": "v.",
+    "meaning": "決定"
+  },
+  {
+    "word": "decision",
+    "pos": "n.",
+    "meaning": "決定"
+  },
+  {
+    "word": "decorate",
+    "pos": "v.",
+    "meaning": "裝飾"
+  },
+  {
+    "word": "decrease",
+    "pos": "v.",
+    "meaning": "減少"
+  },
+  {
+    "word": "deep",
+    "pos": "adj.",
+    "meaning": "深的"
+  },
+  {
+    "word": "deer",
+    "pos": "n.",
+    "meaning": "鹿"
+  },
+  {
+    "word": "degree",
+    "pos": "n.",
+    "meaning": "程度"
+  },
+  {
+    "word": "delicious",
+    "pos": "adj.",
+    "meaning": "美味的"
+  },
+  {
+    "word": "deliver",
+    "pos": "v.",
+    "meaning": "投遞"
+  },
+  {
+    "word": "dentist",
+    "pos": "n.",
+    "meaning": "牙醫"
+  },
+  {
+    "word": "deny",
+    "pos": "v.",
+    "meaning": "否認"
+  },
+  {
+    "word": "department",
+    "pos": "n.",
+    "meaning": "部門"
+  },
+  {
+    "word": "depend",
+    "pos": "v.",
+    "meaning": "依賴"
+  },
+  {
+    "word": "describe",
+    "pos": "v.",
+    "meaning": "描述"
+  },
+  {
+    "word": "desert",
+    "pos": "n.",
+    "meaning": "沙漠"
+  },
+  {
+    "word": "design",
+    "pos": "v.",
+    "meaning": "設計"
+  },
+  {
+    "word": "desire",
+    "pos": "n.",
+    "meaning": "慾望"
+  },
+  {
+    "word": "desk",
+    "pos": "n.",
+    "meaning": "書桌"
+  },
+  {
+    "word": "dessert",
+    "pos": "n.",
+    "meaning": "甜點"
+  },
+  {
+    "word": "detect",
+    "pos": "v.",
+    "meaning": "查出"
+  },
+  {
+    "word": "develop",
+    "pos": "v.",
+    "meaning": "發展"
+  },
+  {
+    "word": "dial",
+    "pos": "v.",
+    "meaning": "撥電話"
+  },
+  {
+    "word": "diamond",
+    "pos": "n.",
+    "meaning": "鑽石"
+  },
+  {
+    "word": "diary",
+    "pos": "n.",
+    "meaning": "日記"
+  },
+  {
+    "word": "dictionary",
+    "pos": "n.",
+    "meaning": "字典"
+  },
+  {
+    "word": "die",
+    "pos": "v.",
+    "meaning": "死"
+  },
+  {
+    "word": "diet",
+    "pos": "n.",
+    "meaning": "飲食"
+  },
+  {
+    "word": "difference",
+    "pos": "n.",
+    "meaning": "差異"
+  },
+  {
+    "word": "different",
+    "pos": "adj.",
+    "meaning": "不同的"
+  },
+  {
+    "word": "difficult",
+    "pos": "adj.",
+    "meaning": "困難的"
+  },
+  {
+    "word": "difficulty",
+    "pos": "n.",
+    "meaning": "困難"
+  },
+  {
+    "word": "dig",
+    "pos": "v.",
+    "meaning": "挖掘"
+  },
+  {
+    "word": "diligent",
+    "pos": "adj.",
+    "meaning": "勤勉的"
+  },
+  {
+    "word": "diplomat",
+    "pos": "n.",
+    "meaning": "外交官"
+  },
+  {
+    "word": "dinner",
+    "pos": "n.",
+    "meaning": "晚餐"
+  },
+  {
+    "word": "dinosaur",
+    "pos": "n.",
+    "meaning": "恐龍"
+  },
+  {
+    "word": "direct",
+    "pos": "adj.",
+    "meaning": "直的"
+  },
+  {
+    "word": "direction",
+    "pos": "n.",
+    "meaning": "方向"
+  },
+  {
+    "word": "dirty",
+    "pos": "adj.",
+    "meaning": "骯髒的"
+  },
+  {
+    "word": "disagree",
+    "pos": "v.",
+    "meaning": "不同意"
+  },
+  {
+    "word": "disappear",
+    "pos": "v.",
+    "meaning": "消失"
+  },
+  {
+    "word": "discover",
+    "pos": "v.",
+    "meaning": "發現"
+  },
+  {
+    "word": "discuss",
+    "pos": "v.",
+    "meaning": "討論"
+  },
+  {
+    "word": "discussion",
+    "pos": "n.",
+    "meaning": "討論"
+  },
+  {
+    "word": "dish",
+    "pos": "n.",
+    "meaning": "盤子"
+  },
+  {
+    "word": "dishonest",
+    "pos": "adj.",
+    "meaning": "不誠實的"
+  },
+  {
+    "word": "distance",
+    "pos": "n.",
+    "meaning": "距離"
+  },
+  {
+    "word": "distant",
+    "pos": "adj.",
+    "meaning": "遠的"
+  },
+  {
+    "word": "divide",
+    "pos": "v.",
+    "meaning": "分割"
+  },
+  {
+    "word": "dizzy",
+    "pos": "adj.",
+    "meaning": "頭暈的"
+  },
+  {
+    "word": "doctor",
+    "pos": "n.",
+    "meaning": "醫生"
+  },
+  {
+    "word": "dog",
+    "pos": "n.",
+    "meaning": "狗"
+  },
+  {
+    "word": "doll",
+    "pos": "n.",
+    "meaning": "洋娃娃"
+  },
+  {
+    "word": "dollar",
+    "pos": "n.",
+    "meaning": "元"
+  },
+  {
+    "word": "dolphin",
+    "pos": "n.",
+    "meaning": "海豚"
+  },
+  {
+    "word": "donkey",
+    "pos": "n.",
+    "meaning": "驢"
+  },
+  {
+    "word": "door",
+    "pos": "n.",
+    "meaning": "門"
+  },
+  {
+    "word": "dot",
+    "pos": "n.",
+    "meaning": "點"
+  },
+  {
+    "word": "double",
+    "pos": "v.",
+    "meaning": "加倍"
+  },
+  {
+    "word": "doubt",
+    "pos": "v.",
+    "meaning": "懷疑"
+  },
+  {
+    "word": "doughnut",
+    "pos": "n.",
+    "meaning": "甜甜圈"
+  },
+  {
+    "word": "dove",
+    "pos": "n.",
+    "meaning": "鴿子"
+  },
+  {
+    "word": "down",
+    "pos": "adv.",
+    "meaning": "向下"
+  },
+  {
+    "word": "downstairs",
+    "pos": "adv.",
+    "meaning": "在樓下"
+  },
+  {
+    "word": "downtown",
+    "pos": "n.",
+    "meaning": "商業區"
+  },
+  {
+    "word": "dozen",
+    "pos": "n.",
+    "meaning": "(一)打"
+  },
+  {
+    "word": "drag",
+    "pos": "v.",
+    "meaning": "拖"
+  },
+  {
+    "word": "dragon",
+    "pos": "n.",
+    "meaning": "龍"
+  },
+  {
+    "word": "drama",
+    "pos": "n.",
+    "meaning": "戲劇"
+  },
+  {
+    "word": "draw",
+    "pos": "v.",
+    "meaning": "拉"
+  },
+  {
+    "word": "drawer",
+    "pos": "n.",
+    "meaning": "抽屜"
+  },
+  {
+    "word": "dream",
+    "pos": "n.",
+    "meaning": "夢"
+  },
+  {
+    "word": "dress",
+    "pos": "n.",
+    "meaning": "洋裝"
+  },
+  {
+    "word": "drink",
+    "pos": "v.",
+    "meaning": "喝"
+  },
+  {
+    "word": "drive",
+    "pos": "v.",
+    "meaning": "開車"
+  },
+  {
+    "word": "driver",
+    "pos": "n.",
+    "meaning": "駕駛人"
+  },
+  {
+    "word": "drop",
+    "pos": "v.",
+    "meaning": "落下"
+  },
+  {
+    "word": "drug",
+    "pos": "n.",
+    "meaning": "藥；毒品"
+  },
+  {
+    "word": "drum",
+    "pos": "n.",
+    "meaning": "鼓"
+  },
+  {
+    "word": "dry",
+    "pos": "adj.",
+    "meaning": "乾的"
+  },
+  {
+    "word": "dryer",
+    "pos": "n.",
+    "meaning": "烘乾機"
+  },
+  {
+    "word": "duck",
+    "pos": "n.",
+    "meaning": "鴨子"
+  },
+  {
+    "word": "dumb",
+    "pos": "adj.",
+    "meaning": "笨的；啞的"
+  },
+  {
+    "word": "dumpling",
+    "pos": "n.",
+    "meaning": "餃子"
+  },
+  {
+    "word": "during",
+    "pos": "prep.",
+    "meaning": "在…期間"
+  },
+  {
+    "word": "duty",
+    "pos": "n.",
+    "meaning": "義務"
+  },
+  {
+    "word": "each",
+    "pos": "adj.",
+    "meaning": "每個"
+  },
+  {
+    "word": "eagle",
+    "pos": "n.",
+    "meaning": "老鷹"
+  },
+  {
+    "word": "ear",
+    "pos": "n.",
+    "meaning": "耳朵"
+  },
+  {
+    "word": "early",
+    "pos": "adj.",
+    "meaning": "早的"
+  },
+  {
+    "word": "earn",
+    "pos": "v.",
+    "meaning": "獲得"
+  },
+  {
+    "word": "earring",
+    "pos": "n.",
+    "meaning": "耳環"
+  },
+  {
+    "word": "earth",
+    "pos": "n.",
+    "meaning": "地球"
+  },
+  {
+    "word": "ease",
+    "pos": "v.",
+    "meaning": "放鬆"
+  },
+  {
+    "word": "east",
+    "pos": "n.",
+    "meaning": "東方"
+  },
+  {
+    "word": "eastern",
+    "pos": "adj.",
+    "meaning": "東方的"
+  },
+  {
+    "word": "easy",
+    "pos": "adj.",
+    "meaning": "容易的"
+  },
+  {
+    "word": "eat",
+    "pos": "v.",
+    "meaning": "吃"
+  },
+  {
+    "word": "edge",
+    "pos": "n.",
+    "meaning": "邊緣"
+  },
+  {
+    "word": "education",
+    "pos": "n.",
+    "meaning": "教育"
+  },
+  {
+    "word": "effect",
+    "pos": "n.",
+    "meaning": "影響"
+  },
+  {
+    "word": "effort",
+    "pos": "n.",
+    "meaning": "努力"
+  },
+  {
+    "word": "egg",
+    "pos": "n.",
+    "meaning": "蛋"
+  },
+  {
+    "word": "eight",
+    "pos": "n.",
+    "meaning": "八"
+  },
+  {
+    "word": "eighteen",
+    "pos": "n.",
+    "meaning": "十八"
+  },
+  {
+    "word": "eighty",
+    "pos": "n.",
+    "meaning": "八十"
+  },
+  {
+    "word": "either",
+    "pos": "pron.",
+    "meaning": "(兩者中)任何一個"
+  },
+  {
+    "word": "elder",
+    "pos": "adj.",
+    "meaning": "年長的"
+  },
+  {
+    "word": "elect",
+    "pos": "v.",
+    "meaning": "選出"
+  },
+  {
+    "word": "elephant",
+    "pos": "n.",
+    "meaning": "大象"
+  },
+  {
+    "word": "eleven",
+    "pos": "n.",
+    "meaning": "十一"
+  },
+  {
+    "word": "electric",
+    "pos": "adj.",
+    "meaning": "電的"
+  },
+  {
+    "word": "else",
+    "pos": "adv.",
+    "meaning": "其他"
+  },
+  {
+    "word": "embarrass",
+    "pos": "v.",
+    "meaning": "使尷尬"
+  },
+  {
+    "word": "emotion",
+    "pos": "n.",
+    "meaning": "情緒"
+  },
+  {
+    "word": "emphasize",
+    "pos": "v.",
+    "meaning": "強調"
+  },
+  {
+    "word": "employ",
+    "pos": "v.",
+    "meaning": "雇用"
+  },
+  {
+    "word": "empty",
+    "pos": "adj.",
+    "meaning": "空的"
+  },
+  {
+    "word": "end",
+    "pos": "v.",
+    "meaning": "結束"
+  },
+  {
+    "word": "enemy",
+    "pos": "n.",
+    "meaning": "敵人"
+  },
+  {
+    "word": "energetic",
+    "pos": "adj.",
+    "meaning": "精力充沛的"
+  },
+  {
+    "word": "energy",
+    "pos": "n.",
+    "meaning": "精力"
+  },
+  {
+    "word": "engine",
+    "pos": "n.",
+    "meaning": "引擎"
+  },
+  {
+    "word": "engineer",
+    "pos": "n.",
+    "meaning": "工程師"
+  },
+  {
+    "word": "enjoy",
+    "pos": "v.",
+    "meaning": "享受"
+  },
+  {
+    "word": "enough",
+    "pos": "adj.",
+    "meaning": "足夠的"
+  },
+  {
+    "word": "enter",
+    "pos": "v.",
+    "meaning": "進入"
+  },
+  {
+    "word": "entrance",
+    "pos": "n.",
+    "meaning": "入口"
+  },
+  {
+    "word": "envelope",
+    "pos": "n.",
+    "meaning": "信封"
+  },
+  {
+    "word": "environment",
+    "pos": "n.",
+    "meaning": "自然環境"
+  },
+  {
+    "word": "envy",
+    "pos": "v.",
+    "meaning": "忌妒"
+  },
+  {
+    "word": "equal",
+    "pos": "adj.",
+    "meaning": "相等的"
+  },
+  {
+    "word": "eraser",
+    "pos": "n.",
+    "meaning": "橡皮擦"
+  },
+  {
+    "word": "error",
+    "pos": "n.",
+    "meaning": "錯誤"
+  },
+  {
+    "word": "especially",
+    "pos": "adv.",
+    "meaning": "特別地"
+  },
+  {
+    "word": "eve",
+    "pos": "n.",
+    "meaning": "前夕"
+  },
+  {
+    "word": "even",
+    "pos": "adv.",
+    "meaning": "甚至"
+  },
+  {
+    "word": "evening",
+    "pos": "n.",
+    "meaning": "傍晚"
+  },
+  {
+    "word": "event",
+    "pos": "n.",
+    "meaning": "事件"
+  },
+  {
+    "word": "ever",
+    "pos": "adv.",
+    "meaning": "從來"
+  },
+  {
+    "word": "every",
+    "pos": "adj.",
+    "meaning": "每個"
+  },
+  {
+    "word": "evil",
+    "pos": "n.",
+    "meaning": "惡魔"
+  },
+  {
+    "word": "exact",
+    "pos": "adj.",
+    "meaning": "正確的"
+  },
+  {
+    "word": "exam",
+    "pos": "n.",
+    "meaning": "考試"
+  },
+  {
+    "word": "example",
+    "pos": "n.",
+    "meaning": "例子"
+  },
+  {
+    "word": "excellent",
+    "pos": "adj.",
+    "meaning": "優秀的"
+  },
+  {
+    "word": "except",
+    "pos": "prep.",
+    "meaning": "除…之外"
+  },
+  {
+    "word": "excite",
+    "pos": "v.",
+    "meaning": "使…興奮"
+  },
+  {
+    "word": "excuse",
+    "pos": "v.",
+    "meaning": "原諒"
+  },
+  {
+    "word": "exercise",
+    "pos": "n.",
+    "meaning": "運動"
+  },
+  {
+    "word": "exist",
+    "pos": "v.",
+    "meaning": "存在"
+  },
+  {
+    "word": "exit",
+    "pos": "n.",
+    "meaning": "出口"
+  },
+  {
+    "word": "expect",
+    "pos": "v.",
+    "meaning": "期望"
+  },
+  {
+    "word": "expensive",
+    "pos": "adj.",
+    "meaning": "昂貴的"
+  },
+  {
+    "word": "experience",
+    "pos": "n.",
+    "meaning": "經驗"
+  },
+  {
+    "word": "explain",
+    "pos": "v.",
+    "meaning": "說明"
+  },
+  {
+    "word": "express",
+    "pos": "v.",
+    "meaning": "表達"
+  },
+  {
+    "word": "extra",
+    "pos": "adj.",
+    "meaning": "額外的"
+  },
+  {
+    "word": "eye",
+    "pos": "n.",
+    "meaning": "眼睛"
+  },
+  {
+    "word": "eyebrow",
+    "pos": "n.",
+    "meaning": "眉毛"
+  },
+  {
+    "word": "face",
+    "pos": "n.",
+    "meaning": "臉"
+  },
+  {
+    "word": "fact",
+    "pos": "n.",
+    "meaning": "事實"
+  },
+  {
+    "word": "factory",
+    "pos": "n.",
+    "meaning": "工廠"
+  },
+  {
+    "word": "fail",
+    "pos": "v.",
+    "meaning": "失敗"
+  },
+  {
+    "word": "fair",
+    "pos": "adj.",
+    "meaning": "公平的"
+  },
+  {
+    "word": "fall",
+    "pos": "v.",
+    "meaning": "倒下"
+  },
+  {
+    "word": "false",
+    "pos": "adj.",
+    "meaning": "錯的"
+  },
+  {
+    "word": "family",
+    "pos": "n.",
+    "meaning": "家"
+  },
+  {
+    "word": "famous",
+    "pos": "adj.",
+    "meaning": "著名的"
+  },
+  {
+    "word": "fan",
+    "pos": "n.",
+    "meaning": "電扇"
+  },
+  {
+    "word": "fancy",
+    "pos": "n.",
+    "meaning": "想像力"
+  },
+  {
+    "word": "fantastic",
+    "pos": "adj.",
+    "meaning": "極好的"
+  },
+  {
+    "word": "far",
+    "pos": "adj.",
+    "meaning": "遠方的"
+  },
+  {
+    "word": "farm",
+    "pos": "n.",
+    "meaning": "農場"
+  },
+  {
+    "word": "farmer",
+    "pos": "n.",
+    "meaning": "農夫"
+  },
+  {
+    "word": "fashion",
+    "pos": "n.",
+    "meaning": "流行"
+  },
+  {
+    "word": "fast",
+    "pos": "adj.",
+    "meaning": "快的"
+  },
+  {
+    "word": "fat",
+    "pos": "adj.",
+    "meaning": "肥胖的"
+  },
+  {
+    "word": "father",
+    "pos": "n.",
+    "meaning": "父親"
+  },
+  {
+    "word": "faucet",
+    "pos": "n.",
+    "meaning": "水龍頭"
+  },
+  {
+    "word": "fault",
+    "pos": "n.",
+    "meaning": "缺點"
+  },
+  {
+    "word": "favorite",
+    "pos": "adj.",
+    "meaning": "最喜歡的"
+  },
+  {
+    "word": "fear",
+    "pos": "n.",
+    "meaning": "害怕"
+  },
+  {
+    "word": "February",
+    "pos": "n.",
+    "meaning": "二月"
+  },
+  {
+    "word": "fee",
+    "pos": "n.",
+    "meaning": "費用"
+  },
+  {
+    "word": "feed",
+    "pos": "v.",
+    "meaning": "餵養"
+  },
+  {
+    "word": "feel",
+    "pos": "v.",
+    "meaning": "感覺"
+  },
+  {
+    "word": "feeling",
+    "pos": "n.",
+    "meaning": "感覺"
+  },
+  {
+    "word": "female",
+    "pos": "n.",
+    "meaning": "女性"
+  },
+  {
+    "word": "fence",
+    "pos": "n.",
+    "meaning": "柵欄"
+  },
+  {
+    "word": "festival",
+    "pos": "n.",
+    "meaning": "節慶"
+  },
+  {
+    "word": "fever",
+    "pos": "n.",
+    "meaning": "發燒"
+  },
+  {
+    "word": "few",
+    "pos": "adj.",
+    "meaning": "少數的"
+  },
+  {
+    "word": "fifteen",
+    "pos": "n.",
+    "meaning": "十五"
+  },
+  {
+    "word": "fifty",
+    "pos": "n.",
+    "meaning": "五十"
+  },
+  {
+    "word": "fight",
+    "pos": "n.",
+    "meaning": "戰鬥"
+  },
+  {
+    "word": "fill",
+    "pos": "v.",
+    "meaning": "裝滿"
+  },
+  {
+    "word": "film",
+    "pos": "n.",
+    "meaning": "電影"
+  },
+  {
+    "word": "final",
+    "pos": "adj.",
+    "meaning": "最後的"
+  },
+  {
+    "word": "finally",
+    "pos": "adv.",
+    "meaning": "最後"
+  },
+  {
+    "word": "find",
+    "pos": "v.",
+    "meaning": "找到"
+  },
+  {
+    "word": "fine",
+    "pos": "adj.",
+    "meaning": "精巧的"
+  },
+  {
+    "word": "finger",
+    "pos": "n.",
+    "meaning": "指頭"
+  },
+  {
+    "word": "finish",
+    "pos": "v.",
+    "meaning": "結束"
+  },
+  {
+    "word": "fire",
+    "pos": "n.",
+    "meaning": "火"
+  },
+  {
+    "word": "first",
+    "pos": "adj.",
+    "meaning": "第一的"
+  },
+  {
+    "word": "fish",
+    "pos": "n.",
+    "meaning": "魚"
+  },
+  {
+    "word": "fisherman",
+    "pos": "n.",
+    "meaning": "漁夫"
+  },
+  {
+    "word": "fit",
+    "pos": "v.",
+    "meaning": "適合"
+  },
+  {
+    "word": "five",
+    "pos": "n.",
+    "meaning": "五"
+  },
+  {
+    "word": "fix",
+    "pos": "v.",
+    "meaning": "固定"
+  },
+  {
+    "word": "flag",
+    "pos": "n.",
+    "meaning": "旗幟"
+  },
+  {
+    "word": "flash",
+    "pos": "n.",
+    "meaning": "閃光"
+  },
+  {
+    "word": "flashlight",
+    "pos": "n.",
+    "meaning": "手電筒"
+  },
+  {
+    "word": "flight",
+    "pos": "n.",
+    "meaning": "飛機航次"
+  },
+  {
+    "word": "flood",
+    "pos": "n.",
+    "meaning": "洪水"
+  },
+  {
+    "word": "floor",
+    "pos": "n.",
+    "meaning": "地板"
+  },
+  {
+    "word": "flour",
+    "pos": "n.",
+    "meaning": "麵粉"
+  },
+  {
+    "word": "flower",
+    "pos": "n.",
+    "meaning": "花"
+  },
+  {
+    "word": "flu",
+    "pos": "n.",
+    "meaning": "流行性感冒"
+  },
+  {
+    "word": "flute",
+    "pos": "n.",
+    "meaning": "長笛"
+  },
+  {
+    "word": "fly",
+    "pos": "v.",
+    "meaning": "飛"
+  },
+  {
+    "word": "focus",
+    "pos": "n.",
+    "meaning": "焦點"
+  },
+  {
+    "word": "fog",
+    "pos": "n.",
+    "meaning": "霧"
+  },
+  {
+    "word": "foggy",
+    "pos": "adj.",
+    "meaning": "濃霧的"
+  },
+  {
+    "word": "follow",
+    "pos": "v.",
+    "meaning": "跟隨"
+  },
+  {
+    "word": "food",
+    "pos": "n.",
+    "meaning": "食物"
+  },
+  {
+    "word": "fool",
+    "pos": "n.",
+    "meaning": "傻子"
+  },
+  {
+    "word": "foolish",
+    "pos": "adj.",
+    "meaning": "愚笨的"
+  },
+  {
+    "word": "foot",
+    "pos": "n.",
+    "meaning": "腳"
+  },
+  {
+    "word": "football",
+    "pos": "n.",
+    "meaning": "足球"
+  },
+  {
+    "word": "for",
+    "pos": "prep.",
+    "meaning": "為了"
+  },
+  {
+    "word": "force",
+    "pos": "v.",
+    "meaning": "強迫"
+  },
+  {
+    "word": "foreign",
+    "pos": "adj.",
+    "meaning": "外國的"
+  },
+  {
+    "word": "foreigner",
+    "pos": "n.",
+    "meaning": "外國人"
+  },
+  {
+    "word": "forest",
+    "pos": "n.",
+    "meaning": "森林"
+  },
+  {
+    "word": "forget",
+    "pos": "v.",
+    "meaning": "忘記"
+  },
+  {
+    "word": "forgive",
+    "pos": "v.",
+    "meaning": "原諒"
+  },
+  {
+    "word": "fork",
+    "pos": "n.",
+    "meaning": "叉子"
+  },
+  {
+    "word": "form",
+    "pos": "v.",
+    "meaning": "形成"
+  },
+  {
+    "word": "formal",
+    "pos": "adj.",
+    "meaning": "正式的"
+  },
+  {
+    "word": "former",
+    "pos": "adj.",
+    "meaning": "前者的"
+  },
+  {
+    "word": "forty",
+    "pos": "n.",
+    "meaning": "四十"
+  },
+  {
+    "word": "forward(s)",
+    "pos": "adv.",
+    "meaning": "向前"
+  },
+  {
+    "word": "four",
+    "pos": "n.",
+    "meaning": "四"
+  },
+  {
+    "word": "fourteen",
+    "pos": "n.",
+    "meaning": "十四"
+  },
+  {
+    "word": "fox",
+    "pos": "n.",
+    "meaning": "狐狸"
+  },
+  {
+    "word": "frank",
+    "pos": "adj.",
+    "meaning": "直率的"
+  },
+  {
+    "word": "free",
+    "pos": "adj.",
+    "meaning": "自由的"
+  },
+  {
+    "word": "freedom",
+    "pos": "n.",
+    "meaning": "自由"
+  },
+  {
+    "word": "fresh",
+    "pos": "adj.",
+    "meaning": "新鮮的"
+  },
+  {
+    "word": "Friday",
+    "pos": "n.",
+    "meaning": "星期五"
+  },
+  {
+    "word": "friend",
+    "pos": "n.",
+    "meaning": "朋友"
+  },
+  {
+    "word": "friendly",
+    "pos": "adj.",
+    "meaning": "友好的"
+  },
+  {
+    "word": "frighten",
+    "pos": "v.",
+    "meaning": "使害怕"
+  },
+  {
+    "word": "frog",
+    "pos": "n.",
+    "meaning": "青蛙"
+  },
+  {
+    "word": "from",
+    "pos": "prep.",
+    "meaning": "從…"
+  },
+  {
+    "word": "front",
+    "pos": "adj.",
+    "meaning": "前面的"
+  },
+  {
+    "word": "fruit",
+    "pos": "n.",
+    "meaning": "水果"
+  },
+  {
+    "word": "fry",
+    "pos": "v.",
+    "meaning": "油炸"
+  },
+  {
+    "word": "full",
+    "pos": "adj.",
+    "meaning": "滿的"
+  },
+  {
+    "word": "fun",
+    "pos": "n.",
+    "meaning": "趣味"
+  },
+  {
+    "word": "function",
+    "pos": "n.",
+    "meaning": "功能"
+  },
+  {
+    "word": "funny",
+    "pos": "adj.",
+    "meaning": "好笑的"
+  },
+  {
+    "word": "furniture",
+    "pos": "n.",
+    "meaning": "傢俱"
+  },
+  {
+    "word": "future",
+    "pos": "n.",
+    "meaning": "未來"
+  },
+  {
+    "word": "gain",
+    "pos": "v.",
+    "meaning": "獲得"
+  },
+  {
+    "word": "game",
+    "pos": "n.",
+    "meaning": "遊戲"
+  },
+  {
+    "word": "garage",
+    "pos": "n.",
+    "meaning": "車庫"
+  },
+  {
+    "word": "garden",
+    "pos": "n.",
+    "meaning": "花園"
+  },
+  {
+    "word": "garbage",
+    "pos": "n.",
+    "meaning": "垃圾"
+  },
+  {
+    "word": "gas",
+    "pos": "n.",
+    "meaning": "瓦斯"
+  },
+  {
+    "word": "gate",
+    "pos": "n.",
+    "meaning": "大門"
+  },
+  {
+    "word": "gather",
+    "pos": "v.",
+    "meaning": "集合"
+  },
+  {
+    "word": "general",
+    "pos": "adj.",
+    "meaning": "一般的"
+  },
+  {
+    "word": "generous",
+    "pos": "adj.",
+    "meaning": "慷慨的"
+  },
+  {
+    "word": "genius",
+    "pos": "n.",
+    "meaning": "天才"
+  },
+  {
+    "word": "gentle",
+    "pos": "adj.",
+    "meaning": "溫和的"
+  },
+  {
+    "word": "gentleman",
+    "pos": "n.",
+    "meaning": "紳士"
+  },
+  {
+    "word": "geography",
+    "pos": "n.",
+    "meaning": "地理"
+  },
+  {
+    "word": "gesture",
+    "pos": "n.",
+    "meaning": "姿勢，手勢"
+  },
+  {
+    "word": "get",
+    "pos": "v.",
+    "meaning": "得到"
+  },
+  {
+    "word": "ghost",
+    "pos": "n.",
+    "meaning": "鬼"
+  },
+  {
+    "word": "giant",
+    "pos": "adj.",
+    "meaning": "巨大的"
+  },
+  {
+    "word": "gift",
+    "pos": "n.",
+    "meaning": "禮物"
+  },
+  {
+    "word": "girl",
+    "pos": "n.",
+    "meaning": "女孩"
+  },
+  {
+    "word": "give",
+    "pos": "v.",
+    "meaning": "給予"
+  },
+  {
+    "word": "glad",
+    "pos": "adj.",
+    "meaning": "高興的"
+  },
+  {
+    "word": "glass",
+    "pos": "n.",
+    "meaning": "玻璃"
+  },
+  {
+    "word": "glasses",
+    "pos": "n.",
+    "meaning": "眼鏡"
+  },
+  {
+    "word": "glove",
+    "pos": "n.",
+    "meaning": "手套"
+  },
+  {
+    "word": "glue",
+    "pos": "n.",
+    "meaning": "膠水"
+  },
+  {
+    "word": "go",
+    "pos": "v.",
+    "meaning": "去"
+  },
+  {
+    "word": "goal",
+    "pos": "n.",
+    "meaning": "目標"
+  },
+  {
+    "word": "goat",
+    "pos": "n.",
+    "meaning": "山羊"
+  },
+  {
+    "word": "god",
+    "pos": "n.",
+    "meaning": "上帝"
+  },
+  {
+    "word": "gold",
+    "pos": "n.",
+    "meaning": "黃金"
+  },
+  {
+    "word": "golden",
+    "pos": "adj.",
+    "meaning": "金色的"
+  },
+  {
+    "word": "golf",
+    "pos": "n.",
+    "meaning": "高爾夫球"
+  },
+  {
+    "word": "good",
+    "pos": "adj.",
+    "meaning": "好的"
+  },
+  {
+    "word": "goodness",
+    "pos": "n.",
+    "meaning": "善良"
+  },
+  {
+    "word": "goose",
+    "pos": "n.",
+    "meaning": "鵝"
+  },
+  {
+    "word": "government",
+    "pos": "n.",
+    "meaning": "政府"
+  },
+  {
+    "word": "grade",
+    "pos": "n.",
+    "meaning": "分數"
+  },
+  {
+    "word": "gram",
+    "pos": "n.",
+    "meaning": "克"
+  },
+  {
+    "word": "grandfather",
+    "pos": "n.",
+    "meaning": "祖父"
+  },
+  {
+    "word": "grandmother",
+    "pos": "n.",
+    "meaning": "祖母"
+  },
+  {
+    "word": "grandson",
+    "pos": "n.",
+    "meaning": "孫子"
+  },
+  {
+    "word": "grape",
+    "pos": "n.",
+    "meaning": "葡萄"
+  },
+  {
+    "word": "grass",
+    "pos": "n.",
+    "meaning": "草"
+  },
+  {
+    "word": "gray",
+    "pos": "adj.",
+    "meaning": "灰色的"
+  },
+  {
+    "word": "great",
+    "pos": "adj.",
+    "meaning": "傑出的"
+  },
+  {
+    "word": "greedy",
+    "pos": "adj.",
+    "meaning": "貪心的"
+  },
+  {
+    "word": "green",
+    "pos": "adj.",
+    "meaning": "綠色的"
+  },
+  {
+    "word": "greet",
+    "pos": "v.",
+    "meaning": "問候"
+  },
+  {
+    "word": "ground",
+    "pos": "n.",
+    "meaning": "土地"
+  },
+  {
+    "word": "group",
+    "pos": "n.",
+    "meaning": "群，組"
+  },
+  {
+    "word": "grow",
+    "pos": "v.",
+    "meaning": "生長"
+  },
+  {
+    "word": "guard",
+    "pos": "n.",
+    "meaning": "警衛"
+  },
+  {
+    "word": "guava",
+    "pos": "n.",
+    "meaning": "番石榴"
+  },
+  {
+    "word": "guess",
+    "pos": "v.",
+    "meaning": "猜測"
+  },
+  {
+    "word": "guest",
+    "pos": "n.",
+    "meaning": "客人"
+  },
+  {
+    "word": "guide",
+    "pos": "v.",
+    "meaning": "引導"
+  },
+  {
+    "word": "guitar",
+    "pos": "n.",
+    "meaning": "吉他"
+  },
+  {
+    "word": "gun",
+    "pos": "n.",
+    "meaning": "槍"
+  },
+  {
+    "word": "guy",
+    "pos": "n.",
+    "meaning": "小伙子"
+  },
+  {
+    "word": "gym",
+    "pos": "n.",
+    "meaning": "體育館"
+  },
+  {
+    "word": "habit",
+    "pos": "n.",
+    "meaning": "習慣"
+  },
+  {
+    "word": "hair",
+    "pos": "n.",
+    "meaning": "頭髮"
+  },
+  {
+    "word": "half",
+    "pos": "adj.",
+    "meaning": "一半的"
+  },
+  {
+    "word": "hall",
+    "pos": "n.",
+    "meaning": "大廳"
+  },
+  {
+    "word": "Halloween",
+    "pos": "n.",
+    "meaning": "萬聖節"
+  },
+  {
+    "word": "ham",
+    "pos": "n.",
+    "meaning": "火腿"
+  },
+  {
+    "word": "hamburger",
+    "pos": "n.",
+    "meaning": "漢堡"
+  },
+  {
+    "word": "hammer",
+    "pos": "n.",
+    "meaning": "槌子"
+  },
+  {
+    "word": "hand",
+    "pos": "n.",
+    "meaning": "手"
+  },
+  {
+    "word": "handkerchief",
+    "pos": "n.",
+    "meaning": "手帕"
+  },
+  {
+    "word": "handle",
+    "pos": "v.",
+    "meaning": "處理"
+  },
+  {
+    "word": "handsome",
+    "pos": "adj.",
+    "meaning": "英俊的"
+  },
+  {
+    "word": "hang",
+    "pos": "v.",
+    "meaning": "掛"
+  },
+  {
+    "word": "hanger",
+    "pos": "n.",
+    "meaning": "衣架"
+  },
+  {
+    "word": "happen",
+    "pos": "v.",
+    "meaning": "發生"
+  },
+  {
+    "word": "happy",
+    "pos": "adj.",
+    "meaning": "快樂的"
+  },
+  {
+    "word": "hard",
+    "pos": "adj.",
+    "meaning": "難的"
+  },
+  {
+    "word": "hardly",
+    "pos": "adv.",
+    "meaning": "幾乎不"
+  },
+  {
+    "word": "hat",
+    "pos": "n.",
+    "meaning": "帽子"
+  },
+  {
+    "word": "hate",
+    "pos": "v.",
+    "meaning": "憎恨"
+  },
+  {
+    "word": "have",
+    "pos": "v.",
+    "meaning": "有"
+  },
+  {
+    "word": "head",
+    "pos": "n.",
+    "meaning": "頭"
+  },
+  {
+    "word": "headache",
+    "pos": "n.",
+    "meaning": "頭痛"
+  },
+  {
+    "word": "health",
+    "pos": "n.",
+    "meaning": "健康"
+  },
+  {
+    "word": "healthy",
+    "pos": "adj.",
+    "meaning": "健康的"
+  },
+  {
+    "word": "hear",
+    "pos": "v.",
+    "meaning": "聽"
+  },
+  {
+    "word": "heart",
+    "pos": "n.",
+    "meaning": "心臟"
+  },
+  {
+    "word": "heat",
+    "pos": "n.",
+    "meaning": "熱"
+  },
+  {
+    "word": "heater",
+    "pos": "n.",
+    "meaning": "熱水器"
+  },
+  {
+    "word": "heavy",
+    "pos": "adj.",
+    "meaning": "重的"
+  },
+  {
+    "word": "height",
+    "pos": "n.",
+    "meaning": "高度"
+  },
+  {
+    "word": "helicopter",
+    "pos": "n.",
+    "meaning": "直升機"
+  },
+  {
+    "word": "help",
+    "pos": "n.",
+    "meaning": "幫忙"
+  },
+  {
+    "word": "helpful",
+    "pos": "adj.",
+    "meaning": "有助益的"
+  },
+  {
+    "word": "hen",
+    "pos": "n.",
+    "meaning": "母雞"
+  },
+  {
+    "word": "here",
+    "pos": "adv.",
+    "meaning": "在這裡"
+  },
+  {
+    "word": "hero",
+    "pos": "n.",
+    "meaning": "英雄"
+  },
+  {
+    "word": "hide",
+    "pos": "v.",
+    "meaning": "藏"
+  },
+  {
+    "word": "high",
+    "pos": "adj.",
+    "meaning": "高的"
+  },
+  {
+    "word": "highway",
+    "pos": "n.",
+    "meaning": "公路"
+  },
+  {
+    "word": "hike",
+    "pos": "n.",
+    "meaning": "遠足"
+  },
+  {
+    "word": "hill",
+    "pos": "n.",
+    "meaning": "小山丘"
+  },
+  {
+    "word": "hip",
+    "pos": "n.",
+    "meaning": "臀部"
+  },
+  {
+    "word": "hippo",
+    "pos": "n.",
+    "meaning": "河馬"
+  },
+  {
+    "word": "hire",
+    "pos": "v.",
+    "meaning": "雇用"
+  },
+  {
+    "word": "history",
+    "pos": "n.",
+    "meaning": "歷史"
+  },
+  {
+    "word": "hit",
+    "pos": "v.",
+    "meaning": "打"
+  },
+  {
+    "word": "hobby",
+    "pos": "n.",
+    "meaning": "嗜好"
+  },
+  {
+    "word": "hold",
+    "pos": "v.",
+    "meaning": "抓住"
+  },
+  {
+    "word": "hole",
+    "pos": "n.",
+    "meaning": "洞"
+  },
+  {
+    "word": "holiday",
+    "pos": "n.",
+    "meaning": "假日"
+  },
+  {
+    "word": "home",
+    "pos": "n.",
+    "meaning": "家"
+  },
+  {
+    "word": "homework",
+    "pos": "n.",
+    "meaning": "作業"
+  },
+  {
+    "word": "honest",
+    "pos": "adj.",
+    "meaning": "誠實的"
+  },
+  {
+    "word": "honesty",
+    "pos": "n.",
+    "meaning": "誠實"
+  },
+  {
+    "word": "honey",
+    "pos": "n.",
+    "meaning": "蜂蜜"
+  },
+  {
+    "word": "hop",
+    "pos": "n.",
+    "meaning": "跳躍"
+  },
+  {
+    "word": "hope",
+    "pos": "n.",
+    "meaning": "希望"
+  },
+  {
+    "word": "horrible",
+    "pos": "adj.",
+    "meaning": "恐怖的"
+  },
+  {
+    "word": "horse",
+    "pos": "n.",
+    "meaning": "馬"
+  },
+  {
+    "word": "hospital",
+    "pos": "n.",
+    "meaning": "醫院"
+  },
+  {
+    "word": "host",
+    "pos": "n.",
+    "meaning": "主人"
+  },
+  {
+    "word": "hot",
+    "pos": "adj.",
+    "meaning": "熱的"
+  },
+  {
+    "word": "hotel",
+    "pos": "n.",
+    "meaning": "旅館"
+  },
+  {
+    "word": "hour",
+    "pos": "n.",
+    "meaning": "小時"
+  },
+  {
+    "word": "house",
+    "pos": "n.",
+    "meaning": "房子"
+  },
+  {
+    "word": "housewife",
+    "pos": "n.",
+    "meaning": "家庭主婦"
+  },
+  {
+    "word": "housework",
+    "pos": "n.",
+    "meaning": "家事"
+  },
+  {
+    "word": "how",
+    "pos": "adv.",
+    "meaning": "如何"
+  },
+  {
+    "word": "however",
+    "pos": "adv.",
+    "meaning": "然而"
+  },
+  {
+    "word": "huge",
+    "pos": "adj.",
+    "meaning": "巨大的"
+  },
+  {
+    "word": "human",
+    "pos": "n.",
+    "meaning": "人"
+  },
+  {
+    "word": "humble",
+    "pos": "adj.",
+    "meaning": "謙虛的"
+  },
+  {
+    "word": "humid",
+    "pos": "adj.",
+    "meaning": "潮溼的"
+  },
+  {
+    "word": "humor",
+    "pos": "n.",
+    "meaning": "幽默"
+  },
+  {
+    "word": "humorous",
+    "pos": "adj.",
+    "meaning": "幽默的"
+  },
+  {
+    "word": "hundred",
+    "pos": "n.",
+    "meaning": "一百"
+  },
+  {
+    "word": "hunger",
+    "pos": "n.",
+    "meaning": "飢餓"
+  },
+  {
+    "word": "hungry",
+    "pos": "adj.",
+    "meaning": "飢餓的"
+  },
+  {
+    "word": "hunt",
+    "pos": "v.",
+    "meaning": "狩獵"
+  },
+  {
+    "word": "hunter",
+    "pos": "n.",
+    "meaning": "獵人"
+  },
+  {
+    "word": "hurry",
+    "pos": "v.",
+    "meaning": "匆忙"
+  },
+  {
+    "word": "hurt",
+    "pos": "v.",
+    "meaning": "受傷"
+  },
+  {
+    "word": "husband",
+    "pos": "n.",
+    "meaning": "丈夫"
+  },
+  {
+    "word": "ice",
+    "pos": "n.",
+    "meaning": "冰"
+  },
+  {
+    "word": "idea",
+    "pos": "n.",
+    "meaning": "想法"
+  },
+  {
+    "word": "if",
+    "pos": "conj.",
+    "meaning": "假如"
+  },
+  {
+    "word": "ignore",
+    "pos": "v.",
+    "meaning": "忽視"
+  },
+  {
+    "word": "ill",
+    "pos": "adj.",
+    "meaning": "生病的"
+  },
+  {
+    "word": "imagine",
+    "pos": "v.",
+    "meaning": "想像"
+  },
+  {
+    "word": "impolite",
+    "pos": "adj.",
+    "meaning": "不禮貌的"
+  },
+  {
+    "word": "importance",
+    "pos": "n.",
+    "meaning": "重要性"
+  },
+  {
+    "word": "important",
+    "pos": "adj.",
+    "meaning": "重要的"
+  },
+  {
+    "word": "impossible",
+    "pos": "adj.",
+    "meaning": "不可能的"
+  },
+  {
+    "word": "improve",
+    "pos": "v.",
+    "meaning": "改進"
+  },
+  {
+    "word": "in",
+    "pos": "prep.",
+    "meaning": "在…之中"
+  },
+  {
+    "word": "inch",
+    "pos": "n.",
+    "meaning": "英吋"
+  },
+  {
+    "word": "include",
+    "pos": "v.",
+    "meaning": "包括"
+  },
+  {
+    "word": "income",
+    "pos": "n.",
+    "meaning": "收入"
+  },
+  {
+    "word": "increase",
+    "pos": "v.",
+    "meaning": "增加"
+  },
+  {
+    "word": "independent",
+    "pos": "adj.",
+    "meaning": "獨立的"
+  },
+  {
+    "word": "indicate",
+    "pos": "v.",
+    "meaning": "指示"
+  },
+  {
+    "word": "influence",
+    "pos": "n.",
+    "meaning": "影響"
+  },
+  {
+    "word": "information",
+    "pos": "n.",
+    "meaning": "資訊"
+  },
+  {
+    "word": "ink",
+    "pos": "n.",
+    "meaning": "墨水"
+  },
+  {
+    "word": "insect",
+    "pos": "n.",
+    "meaning": "昆蟲"
+  },
+  {
+    "word": "inside",
+    "pos": "adv.",
+    "meaning": "在內部地"
+  },
+  {
+    "word": "insist",
+    "pos": "v.",
+    "meaning": "堅持"
+  },
+  {
+    "word": "inspire",
+    "pos": "v.",
+    "meaning": "激勵"
+  },
+  {
+    "word": "instance",
+    "pos": "n.",
+    "meaning": "例子"
+  },
+  {
+    "word": "instant",
+    "pos": "adj.",
+    "meaning": "立即的"
+  },
+  {
+    "word": "instrument",
+    "pos": "n.",
+    "meaning": "樂器"
+  },
+  {
+    "word": "intelligent",
+    "pos": "adj.",
+    "meaning": "聰明的"
+  },
+  {
+    "word": "interest",
+    "pos": "n.",
+    "meaning": "興趣"
+  },
+  {
+    "word": "interested",
+    "pos": "adj.",
+    "meaning": "感興趣的"
+  },
+  {
+    "word": "interesting",
+    "pos": "adj.",
+    "meaning": "有趣的"
+  },
+  {
+    "word": "international",
+    "pos": "adj.",
+    "meaning": "國際的"
+  },
+  {
+    "word": "Internet",
+    "pos": "n.",
+    "meaning": "網路"
+  },
+  {
+    "word": "Interrupt",
+    "pos": "v.",
+    "meaning": "打擾"
+  },
+  {
+    "word": "interview",
+    "pos": "n.",
+    "meaning": "訪問"
+  },
+  {
+    "word": "into",
+    "pos": "prep.",
+    "meaning": "進入…之內"
+  },
+  {
+    "word": "introduce",
+    "pos": "v.",
+    "meaning": "介紹"
+  },
+  {
+    "word": "invent",
+    "pos": "v.",
+    "meaning": "發明"
+  },
+  {
+    "word": "invitation",
+    "pos": "n.",
+    "meaning": "邀請"
+  },
+  {
+    "word": "invite",
+    "pos": "v.",
+    "meaning": "邀請"
+  },
+  {
+    "word": "iron",
+    "pos": "n.",
+    "meaning": "熨斗"
+  },
+  {
+    "word": "island",
+    "pos": "n.",
+    "meaning": "島"
+  },
+  {
+    "word": "item",
+    "pos": "n.",
+    "meaning": "項目"
+  },
+  {
+    "word": "jacket",
+    "pos": "n.",
+    "meaning": "外套"
+  },
+  {
+    "word": "jam",
+    "pos": "n.",
+    "meaning": "果醬"
+  },
+  {
+    "word": "January",
+    "pos": "n.",
+    "meaning": "一月"
+  },
+  {
+    "word": "jazz",
+    "pos": "n.",
+    "meaning": "爵士樂"
+  },
+  {
+    "word": "jealous",
+    "pos": "adj.",
+    "meaning": "妒忌的"
+  },
+  {
+    "word": "jeans",
+    "pos": "n.",
+    "meaning": "牛仔褲"
+  },
+  {
+    "word": "jeep",
+    "pos": "n.",
+    "meaning": "吉普車"
+  },
+  {
+    "word": "job",
+    "pos": "n.",
+    "meaning": "工作"
+  },
+  {
+    "word": "jog",
+    "pos": "v.",
+    "meaning": "慢跑"
+  },
+  {
+    "word": "join",
+    "pos": "v.",
+    "meaning": "參加"
+  },
+  {
+    "word": "joke",
+    "pos": "n.",
+    "meaning": "笑話"
+  },
+  {
+    "word": "journalist",
+    "pos": "n.",
+    "meaning": "新聞記者"
+  },
+  {
+    "word": "joy",
+    "pos": "n.",
+    "meaning": "喜悅"
+  },
+  {
+    "word": "judge",
+    "pos": "v.",
+    "meaning": "判斷"
+  },
+  {
+    "word": "juice",
+    "pos": "n.",
+    "meaning": "果汁"
+  },
+  {
+    "word": "July",
+    "pos": "n.",
+    "meaning": "七月"
+  },
+  {
+    "word": "jump",
+    "pos": "v.",
+    "meaning": "跳"
+  },
+  {
+    "word": "June",
+    "pos": "n.",
+    "meaning": "六月"
+  },
+  {
+    "word": "just",
+    "pos": "adv.",
+    "meaning": "剛才"
+  },
+  {
+    "word": "keep",
+    "pos": "v.",
+    "meaning": "(使)保持"
+  },
+  {
+    "word": "ketchup",
+    "pos": "n.",
+    "meaning": "番茄醬"
+  },
+  {
+    "word": "key",
+    "pos": "n.",
+    "meaning": "鑰匙"
+  },
+  {
+    "word": "kick",
+    "pos": "v.",
+    "meaning": "踢"
+  },
+  {
+    "word": "kid",
+    "pos": "n.",
+    "meaning": "小孩"
+  },
+  {
+    "word": "kill",
+    "pos": "v.",
+    "meaning": "殺死"
+  },
+  {
+    "word": "kilogram",
+    "pos": "n.",
+    "meaning": "公斤"
+  },
+  {
+    "word": "kilometer",
+    "pos": "n.",
+    "meaning": "公里"
+  },
+  {
+    "word": "kind",
+    "pos": "adj.",
+    "meaning": "仁慈的"
+  },
+  {
+    "word": "kindergarten",
+    "pos": "n.",
+    "meaning": "幼稚園"
+  },
+  {
+    "word": "king",
+    "pos": "n.",
+    "meaning": "國王"
+  },
+  {
+    "word": "kingdom",
+    "pos": "n.",
+    "meaning": "王國"
+  },
+  {
+    "word": "kiss",
+    "pos": "n.",
+    "meaning": "吻"
+  },
+  {
+    "word": "kitchen",
+    "pos": "n.",
+    "meaning": "廚房"
+  },
+  {
+    "word": "kite",
+    "pos": "n.",
+    "meaning": "風箏"
+  },
+  {
+    "word": "kitten",
+    "pos": "n.",
+    "meaning": "小貓"
+  },
+  {
+    "word": "knee",
+    "pos": "n.",
+    "meaning": "膝蓋"
+  },
+  {
+    "word": "knife",
+    "pos": "n.",
+    "meaning": "刀"
+  },
+  {
+    "word": "knock",
+    "pos": "v.",
+    "meaning": "敲"
+  },
+  {
+    "word": "know",
+    "pos": "v.",
+    "meaning": "知道"
+  },
+  {
+    "word": "knowledge",
+    "pos": "n.",
+    "meaning": "知識"
+  },
+  {
+    "word": "lack",
+    "pos": "v.",
+    "meaning": "缺乏"
+  },
+  {
+    "word": "lady",
+    "pos": "n.",
+    "meaning": "女士"
+  },
+  {
+    "word": "lake",
+    "pos": "n.",
+    "meaning": "湖泊"
+  },
+  {
+    "word": "lamb",
+    "pos": "n.",
+    "meaning": "小羊"
+  },
+  {
+    "word": "lamp",
+    "pos": "n.",
+    "meaning": "燈"
+  },
+  {
+    "word": "land",
+    "pos": "n.",
+    "meaning": "土地"
+  },
+  {
+    "word": "language",
+    "pos": "n.",
+    "meaning": "語言"
+  },
+  {
+    "word": "lantern",
+    "pos": "n.",
+    "meaning": "燈籠"
+  },
+  {
+    "word": "large",
+    "pos": "adj.",
+    "meaning": "大的"
+  },
+  {
+    "word": "last",
+    "pos": "adj.",
+    "meaning": "最後的"
+  },
+  {
+    "word": "late",
+    "pos": "adj.",
+    "meaning": "晚的"
+  },
+  {
+    "word": "later",
+    "pos": "adj.",
+    "meaning": "稍晚的"
+  },
+  {
+    "word": "latest",
+    "pos": "adj.",
+    "meaning": "最新的"
+  },
+  {
+    "word": "laugh",
+    "pos": "n.",
+    "meaning": "笑聲"
+  },
+  {
+    "word": "law",
+    "pos": "n.",
+    "meaning": "法律"
+  },
+  {
+    "word": "lawyer",
+    "pos": "n.",
+    "meaning": "律師"
+  },
+  {
+    "word": "lay",
+    "pos": "v.",
+    "meaning": "放置"
+  },
+  {
+    "word": "lazy",
+    "pos": "adj.",
+    "meaning": "懶惰的"
+  },
+  {
+    "word": "lead",
+    "pos": "v.",
+    "meaning": "領導"
+  },
+  {
+    "word": "leader",
+    "pos": "n.",
+    "meaning": "領袖"
+  },
+  {
+    "word": "leaf",
+    "pos": "n.",
+    "meaning": "葉子"
+  },
+  {
+    "word": "learn",
+    "pos": "v.",
+    "meaning": "學習"
+  },
+  {
+    "word": "least",
+    "pos": "adv.",
+    "meaning": "最少"
+  },
+  {
+    "word": "leave",
+    "pos": "v.",
+    "meaning": "離開"
+  },
+  {
+    "word": "left",
+    "pos": "adj.",
+    "meaning": "左邊的"
+  },
+  {
+    "word": "leg",
+    "pos": "n.",
+    "meaning": "腿"
+  },
+  {
+    "word": "legal",
+    "pos": "adj.",
+    "meaning": "合法的"
+  },
+  {
+    "word": "lemon",
+    "pos": "n.",
+    "meaning": "檸檬"
+  },
+  {
+    "word": "lend",
+    "pos": "v.",
+    "meaning": "借"
+  },
+  {
+    "word": "less",
+    "pos": "adj.",
+    "meaning": "較少的"
+  },
+  {
+    "word": "lesson",
+    "pos": "n.",
+    "meaning": "課"
+  },
+  {
+    "word": "let",
+    "pos": "v.",
+    "meaning": "讓"
+  },
+  {
+    "word": "letter",
+    "pos": "n.",
+    "meaning": "信"
+  },
+  {
+    "word": "lettuce",
+    "pos": "n.",
+    "meaning": "生菜"
+  },
+  {
+    "word": "level",
+    "pos": "n.",
+    "meaning": "水準"
+  },
+  {
+    "word": "library",
+    "pos": "n.",
+    "meaning": "圖書館"
+  },
+  {
+    "word": "lick",
+    "pos": "v.",
+    "meaning": "舔"
+  },
+  {
+    "word": "lid",
+    "pos": "n.",
+    "meaning": "蓋子"
+  },
+  {
+    "word": "lie",
+    "pos": "n.",
+    "meaning": "謊言"
+  },
+  {
+    "word": "life",
+    "pos": "n.",
+    "meaning": "生命"
+  },
+  {
+    "word": "lift",
+    "pos": "v.",
+    "meaning": "抬起"
+  },
+  {
+    "word": "light",
+    "pos": "n.",
+    "meaning": "燈"
+  },
+  {
+    "word": "lightning",
+    "pos": "n.",
+    "meaning": "閃電"
+  },
+  {
+    "word": "like",
+    "pos": "v.",
+    "meaning": "喜歡"
+  },
+  {
+    "word": "likely",
+    "pos": "adv.",
+    "meaning": "可能"
+  },
+  {
+    "word": "lily",
+    "pos": "n.",
+    "meaning": "百合花"
+  },
+  {
+    "word": "limit",
+    "pos": "n.",
+    "meaning": "限度"
+  },
+  {
+    "word": "line",
+    "pos": "n.",
+    "meaning": "線"
+  },
+  {
+    "word": "link",
+    "pos": "n.",
+    "meaning": "關聯"
+  },
+  {
+    "word": "lion",
+    "pos": "n.",
+    "meaning": "獅子"
+  },
+  {
+    "word": "lip",
+    "pos": "n.",
+    "meaning": "嘴唇"
+  },
+  {
+    "word": "liquid",
+    "pos": "n.",
+    "meaning": "液體"
+  },
+  {
+    "word": "list",
+    "pos": "v.",
+    "meaning": "把…列表"
+  },
+  {
+    "word": "listen",
+    "pos": "v.",
+    "meaning": "聽"
+  },
+  {
+    "word": "liter",
+    "pos": "n.",
+    "meaning": "升(容量單位)"
+  },
+  {
+    "word": "little",
+    "pos": "adj.",
+    "meaning": "少的"
+  },
+  {
+    "word": "live",
+    "pos": "v.",
+    "meaning": "居住"
+  },
+  {
+    "word": "loaf",
+    "pos": "n.",
+    "meaning": "一條(麵包)"
+  },
+  {
+    "word": "local",
+    "pos": "adj.",
+    "meaning": "本地的"
+  },
+  {
+    "word": "lock",
+    "pos": "n.",
+    "meaning": "鎖"
+  },
+  {
+    "word": "locker",
+    "pos": "n.",
+    "meaning": "寄物櫃"
+  },
+  {
+    "word": "lonely",
+    "pos": "adj.",
+    "meaning": "寂寞的"
+  },
+  {
+    "word": "long",
+    "pos": "v.",
+    "meaning": "渴望"
+  },
+  {
+    "word": "look",
+    "pos": "v.",
+    "meaning": "看"
+  },
+  {
+    "word": "lose",
+    "pos": "v.",
+    "meaning": "失去"
+  },
+  {
+    "word": "loser",
+    "pos": "n.",
+    "meaning": "失敗者"
+  },
+  {
+    "word": "lot",
+    "pos": "n.",
+    "meaning": "許多"
+  },
+  {
+    "word": "loud",
+    "pos": "adj.",
+    "meaning": "大聲的"
+  },
+  {
+    "word": "love",
+    "pos": "n.",
+    "meaning": "愛"
+  },
+  {
+    "word": "lovely",
+    "pos": "adj.",
+    "meaning": "可愛的"
+  },
+  {
+    "word": "lover",
+    "pos": "n.",
+    "meaning": "情人"
+  },
+  {
+    "word": "low",
+    "pos": "adj.",
+    "meaning": "低的"
+  },
+  {
+    "word": "luck",
+    "pos": "n.",
+    "meaning": "運氣"
+  },
+  {
+    "word": "lucky",
+    "pos": "adj.",
+    "meaning": "幸運的"
+  },
+  {
+    "word": "lunch",
+    "pos": "n.",
+    "meaning": "午餐"
+  },
+  {
+    "word": "machine",
+    "pos": "n.",
+    "meaning": "機器"
+  },
+  {
+    "word": "mad",
+    "pos": "adj.",
+    "meaning": "生氣的"
+  },
+  {
+    "word": "magazine",
+    "pos": "n.",
+    "meaning": "雜誌"
+  },
+  {
+    "word": "magic",
+    "pos": "n.",
+    "meaning": "魔術"
+  },
+  {
+    "word": "magician",
+    "pos": "n.",
+    "meaning": "魔術師"
+  },
+  {
+    "word": "mail",
+    "pos": "n.",
+    "meaning": "郵件"
+  },
+  {
+    "word": "main",
+    "pos": "adj.",
+    "meaning": "主要的"
+  },
+  {
+    "word": "maintain",
+    "pos": "v.",
+    "meaning": "維持"
+  },
+  {
+    "word": "major",
+    "pos": "adj.",
+    "meaning": "主要的"
+  },
+  {
+    "word": "make",
+    "pos": "v.",
+    "meaning": "做"
+  },
+  {
+    "word": "male",
+    "pos": "n.",
+    "meaning": "男性"
+  },
+  {
+    "word": "mall",
+    "pos": "n.",
+    "meaning": "商場"
+  },
+  {
+    "word": "man",
+    "pos": "n.",
+    "meaning": "男人"
+  },
+  {
+    "word": "manager",
+    "pos": "n.",
+    "meaning": "經理"
+  },
+  {
+    "word": "mango",
+    "pos": "n.",
+    "meaning": "芒果"
+  },
+  {
+    "word": "manner",
+    "pos": "n.",
+    "meaning": "態度"
+  },
+  {
+    "word": "many",
+    "pos": "adj.",
+    "meaning": "許多的"
+  },
+  {
+    "word": "map",
+    "pos": "n.",
+    "meaning": "地圖"
+  },
+  {
+    "word": "March",
+    "pos": "n.",
+    "meaning": "三月"
+  },
+  {
+    "word": "mark",
+    "pos": "n.",
+    "meaning": "標記"
+  },
+  {
+    "word": "market",
+    "pos": "n.",
+    "meaning": "市場"
+  },
+  {
+    "word": "marriage",
+    "pos": "n.",
+    "meaning": "結婚"
+  },
+  {
+    "word": "married",
+    "pos": "adj.",
+    "meaning": "已婚的"
+  },
+  {
+    "word": "marry",
+    "pos": "v.",
+    "meaning": "結婚"
+  },
+  {
+    "word": "marvelous",
+    "pos": "adj.",
+    "meaning": "非凡的"
+  },
+  {
+    "word": "mask",
+    "pos": "n.",
+    "meaning": "面具"
+  },
+  {
+    "word": "mass",
+    "pos": "n.",
+    "meaning": "塊"
+  },
+  {
+    "word": "master",
+    "pos": "n.",
+    "meaning": "大師"
+  },
+  {
+    "word": "mat",
+    "pos": "n.",
+    "meaning": "墊子"
+  },
+  {
+    "word": "match",
+    "pos": "n.",
+    "meaning": "比賽"
+  },
+  {
+    "word": "mate",
+    "pos": "n.",
+    "meaning": "配偶"
+  },
+  {
+    "word": "material",
+    "pos": "n.",
+    "meaning": "材料"
+  },
+  {
+    "word": "matter",
+    "pos": "n.",
+    "meaning": "事情"
+  },
+  {
+    "word": "maximum",
+    "pos": "adj.",
+    "meaning": "最多的"
+  },
+  {
+    "word": "may",
+    "pos": "aux.",
+    "meaning": "可能"
+  },
+  {
+    "word": "May",
+    "pos": "n.",
+    "meaning": "五月"
+  },
+  {
+    "word": "maybe",
+    "pos": "adv.",
+    "meaning": "也許"
+  },
+  {
+    "word": "meal",
+    "pos": "n.",
+    "meaning": "餐"
+  },
+  {
+    "word": "mean",
+    "pos": "v.",
+    "meaning": "意指"
+  },
+  {
+    "word": "meaning",
+    "pos": "n.",
+    "meaning": "意思"
+  },
+  {
+    "word": "measure",
+    "pos": "v.",
+    "meaning": "測量"
+  },
+  {
+    "word": "meat",
+    "pos": "n.",
+    "meaning": "肉類"
+  },
+  {
+    "word": "mechanic",
+    "pos": "n.",
+    "meaning": "技工"
+  },
+  {
+    "word": "media",
+    "pos": "n.",
+    "meaning": "大眾傳媒"
+  },
+  {
+    "word": "medicine",
+    "pos": "n.",
+    "meaning": "藥"
+  },
+  {
+    "word": "medium",
+    "pos": "adj.",
+    "meaning": "中等的"
+  },
+  {
+    "word": "meet",
+    "pos": "v.",
+    "meaning": "見面"
+  },
+  {
+    "word": "meeting",
+    "pos": "n.",
+    "meaning": "會議"
+  },
+  {
+    "word": "member",
+    "pos": "n.",
+    "meaning": "會員"
+  },
+  {
+    "word": "memory",
+    "pos": "n.",
+    "meaning": "記憶"
+  },
+  {
+    "word": "menu",
+    "pos": "n.",
+    "meaning": "菜單"
+  },
+  {
+    "word": "message",
+    "pos": "n.",
+    "meaning": "信息"
+  },
+  {
+    "word": "metal",
+    "pos": "n.",
+    "meaning": "金屬"
+  },
+  {
+    "word": "meter",
+    "pos": "n.",
+    "meaning": "公尺"
+  },
+  {
+    "word": "method",
+    "pos": "n.",
+    "meaning": "方法"
+  },
+  {
+    "word": "microwave",
+    "pos": "n.",
+    "meaning": "微波爐"
+  },
+  {
+    "word": "middle",
+    "pos": "adj.",
+    "meaning": "中間的"
+  },
+  {
+    "word": "midnight",
+    "pos": "n.",
+    "meaning": "午夜"
+  },
+  {
+    "word": "mile",
+    "pos": "n.",
+    "meaning": "英里"
+  },
+  {
+    "word": "milk",
+    "pos": "n.",
+    "meaning": "牛奶"
+  },
+  {
+    "word": "million",
+    "pos": "n.",
+    "meaning": "百萬"
+  },
+  {
+    "word": "mind",
+    "pos": "v.",
+    "meaning": "介意"
+  },
+  {
+    "word": "mine",
+    "pos": "n.",
+    "meaning": "礦"
+  },
+  {
+    "word": "minor",
+    "pos": "adj.",
+    "meaning": "次要的"
+  },
+  {
+    "word": "minus",
+    "pos": "prep.",
+    "meaning": "減"
+  },
+  {
+    "word": "minute",
+    "pos": "n.",
+    "meaning": "分"
+  },
+  {
+    "word": "mirror",
+    "pos": "n.",
+    "meaning": "鏡子"
+  },
+  {
+    "word": "Miss",
+    "pos": "n.",
+    "meaning": "小姐"
+  },
+  {
+    "word": "miss",
+    "pos": "v.",
+    "meaning": "想念"
+  },
+  {
+    "word": "mistake",
+    "pos": "n.",
+    "meaning": "錯誤"
+  },
+  {
+    "word": "mix",
+    "pos": "v.",
+    "meaning": "混合"
+  },
+  {
+    "word": "model",
+    "pos": "n.",
+    "meaning": "模特兒"
+  },
+  {
+    "word": "modern",
+    "pos": "adj.",
+    "meaning": "現代的"
+  },
+  {
+    "word": "moment",
+    "pos": "n.",
+    "meaning": "片刻"
+  },
+  {
+    "word": "Monday",
+    "pos": "n.",
+    "meaning": "星期一"
+  },
+  {
+    "word": "money",
+    "pos": "n.",
+    "meaning": "錢"
+  },
+  {
+    "word": "monkey",
+    "pos": "n.",
+    "meaning": "猴子"
+  },
+  {
+    "word": "monster",
+    "pos": "n.",
+    "meaning": "妖怪"
+  },
+  {
+    "word": "month",
+    "pos": "n.",
+    "meaning": "月份"
+  },
+  {
+    "word": "moon",
+    "pos": "n.",
+    "meaning": "月亮"
+  },
+  {
+    "word": "more",
+    "pos": "adj.",
+    "meaning": "更多的"
+  },
+  {
+    "word": "morning",
+    "pos": "n.",
+    "meaning": "早上"
+  },
+  {
+    "word": "mop",
+    "pos": "n.",
+    "meaning": "拖把"
+  },
+  {
+    "word": "mosquito",
+    "pos": "n.",
+    "meaning": "蚊子"
+  },
+  {
+    "word": "most",
+    "pos": "adj.",
+    "meaning": "最多的"
+  },
+  {
+    "word": "mother",
+    "pos": "n.",
+    "meaning": "母親"
+  },
+  {
+    "word": "motion",
+    "pos": "n.",
+    "meaning": "動作"
+  },
+  {
+    "word": "motorcycle",
+    "pos": "n.",
+    "meaning": "摩托車"
+  },
+  {
+    "word": "mountain",
+    "pos": "n.",
+    "meaning": "山"
+  },
+  {
+    "word": "mouse",
+    "pos": "n.",
+    "meaning": "老鼠"
+  },
+  {
+    "word": "mouth",
+    "pos": "n.",
+    "meaning": "嘴巴"
+  },
+  {
+    "word": "move",
+    "pos": "v.",
+    "meaning": "移動"
+  },
+  {
+    "word": "movement",
+    "pos": "n.",
+    "meaning": "動作"
+  },
+  {
+    "word": "movie",
+    "pos": "n.",
+    "meaning": "電影"
+  },
+  {
+    "word": "Mr.",
+    "pos": "n.",
+    "meaning": "先生"
+  },
+  {
+    "word": "MRT",
+    "pos": "n.",
+    "meaning": "捷運"
+  },
+  {
+    "word": "mud",
+    "pos": "n.",
+    "meaning": "泥濘"
+  },
+  {
+    "word": "mug",
+    "pos": "n.",
+    "meaning": "馬克杯"
+  },
+  {
+    "word": "museum",
+    "pos": "n.",
+    "meaning": "博物館"
+  },
+  {
+    "word": "music",
+    "pos": "n.",
+    "meaning": "音樂"
+  },
+  {
+    "word": "musician",
+    "pos": "n.",
+    "meaning": "音樂家"
+  },
+  {
+    "word": "must",
+    "pos": "aux.",
+    "meaning": "必須"
+  },
+  {
+    "word": "nail",
+    "pos": "n.",
+    "meaning": "釘子"
+  },
+  {
+    "word": "name",
+    "pos": "n.",
+    "meaning": "名字"
+  },
+  {
+    "word": "napkin",
+    "pos": "n.",
+    "meaning": "餐巾"
+  },
+  {
+    "word": "narrow",
+    "pos": "adj.",
+    "meaning": "狹窄的"
+  },
+  {
+    "word": "nation",
+    "pos": "n.",
+    "meaning": "國家"
+  },
+  {
+    "word": "national",
+    "pos": "adj.",
+    "meaning": "國家的"
+  },
+  {
+    "word": "natural",
+    "pos": "adj.",
+    "meaning": "自然的"
+  },
+  {
+    "word": "nature",
+    "pos": "n.",
+    "meaning": "自然"
+  },
+  {
+    "word": "naughty",
+    "pos": "adj.",
+    "meaning": "頑皮的"
+  },
+  {
+    "word": "near",
+    "pos": "adj.",
+    "meaning": "接近的"
+  },
+  {
+    "word": "nearly",
+    "pos": "adv.",
+    "meaning": "幾乎"
+  },
+  {
+    "word": "necessary",
+    "pos": "adj.",
+    "meaning": "必要的"
+  },
+  {
+    "word": "neck",
+    "pos": "n.",
+    "meaning": "脖子"
+  },
+  {
+    "word": "necklace",
+    "pos": "n.",
+    "meaning": "項鍊"
+  },
+  {
+    "word": "need",
+    "pos": "v.",
+    "meaning": "需要"
+  },
+  {
+    "word": "needle",
+    "pos": "n.",
+    "meaning": "針"
+  },
+  {
+    "word": "negative",
+    "pos": "adj.",
+    "meaning": "負面的"
+  },
+  {
+    "word": "neighbor",
+    "pos": "n.",
+    "meaning": "鄰居"
+  },
+  {
+    "word": "neither",
+    "pos": "adv.",
+    "meaning": "既不…也不"
+  },
+  {
+    "word": "nephew",
+    "pos": "n.",
+    "meaning": "姪子，外甥"
+  },
+  {
+    "word": "nervous",
+    "pos": "adj.",
+    "meaning": "緊張的"
+  },
+  {
+    "word": "nest",
+    "pos": "n.",
+    "meaning": "鳥巢"
+  },
+  {
+    "word": "never",
+    "pos": "adv.",
+    "meaning": "從未"
+  },
+  {
+    "word": "new",
+    "pos": "adj.",
+    "meaning": "新的"
+  },
+  {
+    "word": "news",
+    "pos": "n.",
+    "meaning": "新聞"
+  },
+  {
+    "word": "newspaper",
+    "pos": "n.",
+    "meaning": "報紙"
+  },
+  {
+    "word": "next",
+    "pos": "adj.",
+    "meaning": "下一個的"
+  },
+  {
+    "word": "nice",
+    "pos": "adj.",
+    "meaning": "友善的"
+  },
+  {
+    "word": "niece",
+    "pos": "n.",
+    "meaning": "姪女，甥女"
+  },
+  {
+    "word": "night",
+    "pos": "n.",
+    "meaning": "夜晚"
+  },
+  {
+    "word": "nine",
+    "pos": "n.",
+    "meaning": "九"
+  },
+  {
+    "word": "nineteen",
+    "pos": "n.",
+    "meaning": "十九"
+  },
+  {
+    "word": "ninety",
+    "pos": "n.",
+    "meaning": "九十"
+  },
+  {
+    "word": "no",
+    "pos": "adv.",
+    "meaning": "不"
+  },
+  {
+    "word": "nod",
+    "pos": "v.",
+    "meaning": "點頭"
+  },
+  {
+    "word": "noise",
+    "pos": "n.",
+    "meaning": "噪音"
+  },
+  {
+    "word": "noisy",
+    "pos": "adj.",
+    "meaning": "吵雜的"
+  },
+  {
+    "word": "none",
+    "pos": "pron.",
+    "meaning": "沒有人"
+  },
+  {
+    "word": "noodle",
+    "pos": "n.",
+    "meaning": "麵條"
+  },
+  {
+    "word": "noon",
+    "pos": "n.",
+    "meaning": "中午"
+  },
+  {
+    "word": "nor",
+    "pos": "conj.",
+    "meaning": "也不"
+  },
+  {
+    "word": "north",
+    "pos": "n.",
+    "meaning": "北方"
+  },
+  {
+    "word": "nose",
+    "pos": "n.",
+    "meaning": "鼻子"
+  },
+  {
+    "word": "not",
+    "pos": "adv.",
+    "meaning": "不是"
+  },
+  {
+    "word": "note",
+    "pos": "n.",
+    "meaning": "便條"
+  },
+  {
+    "word": "notebook",
+    "pos": "n.",
+    "meaning": "筆記本"
+  },
+  {
+    "word": "nothing",
+    "pos": "pron.",
+    "meaning": "沒有什麼"
+  },
+  {
+    "word": "notice",
+    "pos": "v.",
+    "meaning": "注意到"
+  },
+  {
+    "word": "novel",
+    "pos": "n.",
+    "meaning": "小說"
+  },
+  {
+    "word": "November",
+    "pos": "n.",
+    "meaning": "十一月"
+  },
+  {
+    "word": "now",
+    "pos": "adv.",
+    "meaning": "現在"
+  },
+  {
+    "word": "number",
+    "pos": "n.",
+    "meaning": "數字"
+  },
+  {
+    "word": "nurse",
+    "pos": "n.",
+    "meaning": "護士"
+  },
+  {
+    "word": "nut",
+    "pos": "n.",
+    "meaning": "堅果"
+  },
+  {
+    "word": "obey",
+    "pos": "v.",
+    "meaning": "聽從"
+  },
+  {
+    "word": "object",
+    "pos": "n.",
+    "meaning": "物體"
+  },
+  {
+    "word": "ocean",
+    "pos": "n.",
+    "meaning": "海洋"
+  },
+  {
+    "word": "o’clock",
+    "pos": "adv.",
+    "meaning": "…點鐘"
+  },
+  {
+    "word": "October",
+    "pos": "n.",
+    "meaning": "十月"
+  },
+  {
+    "word": "of",
+    "pos": "prep.",
+    "meaning": "…的"
+  },
+  {
+    "word": "off",
+    "pos": "prep.",
+    "meaning": "從…離開"
+  },
+  {
+    "word": "offer",
+    "pos": "v.",
+    "meaning": "提出"
+  },
+  {
+    "word": "office",
+    "pos": "n.",
+    "meaning": "辦公室"
+  },
+  {
+    "word": "officer",
+    "pos": "n.",
+    "meaning": "警官，官員"
+  },
+  {
+    "word": "often",
+    "pos": "adv.",
+    "meaning": "經常"
+  },
+  {
+    "word": "oil",
+    "pos": "n.",
+    "meaning": "石油"
+  },
+  {
+    "word": "okay",
+    "pos": "adj.",
+    "meaning": "可以的"
+  },
+  {
+    "word": "old",
+    "pos": "adj.",
+    "meaning": "老的"
+  },
+  {
+    "word": "omit",
+    "pos": "v.",
+    "meaning": "省略"
+  },
+  {
+    "word": "on",
+    "pos": "prep.",
+    "meaning": "在…上面"
+  },
+  {
+    "word": "once",
+    "pos": "adv.",
+    "meaning": "一次"
+  },
+  {
+    "word": "one",
+    "pos": "adj.",
+    "meaning": "一個的"
+  },
+  {
+    "word": "onion",
+    "pos": "n.",
+    "meaning": "洋蔥"
+  },
+  {
+    "word": "only",
+    "pos": "adj.",
+    "meaning": "唯一的"
+  },
+  {
+    "word": "open",
+    "pos": "v.",
+    "meaning": "打開"
+  },
+  {
+    "word": "operate",
+    "pos": "v.",
+    "meaning": "操作"
+  },
+  {
+    "word": "opinion",
+    "pos": "n.",
+    "meaning": "意見"
+  },
+  {
+    "word": "or",
+    "pos": "conj.",
+    "meaning": "或者"
+  },
+  {
+    "word": "orange",
+    "pos": "n.",
+    "meaning": "柑橘"
+  },
+  {
+    "word": "order",
+    "pos": "n.",
+    "meaning": "命令"
+  },
+  {
+    "word": "ordinary",
+    "pos": "adj.",
+    "meaning": "普通的"
+  },
+  {
+    "word": "organ",
+    "pos": "n.",
+    "meaning": "器官"
+  },
+  {
+    "word": "organization",
+    "pos": "n.",
+    "meaning": "機構"
+  },
+  {
+    "word": "other",
+    "pos": "adj.",
+    "meaning": "其他的"
+  },
+  {
+    "word": "out",
+    "pos": "adv.",
+    "meaning": "向外"
+  },
+  {
+    "word": "outside",
+    "pos": "adv.",
+    "meaning": "在外面"
+  },
+  {
+    "word": "oven",
+    "pos": "n.",
+    "meaning": "烤箱"
+  },
+  {
+    "word": "over",
+    "pos": "prep.",
+    "meaning": "在…之上"
+  },
+  {
+    "word": "overseas",
+    "pos": "adv.",
+    "meaning": "在國外"
+  },
+  {
+    "word": "own",
+    "pos": "v.",
+    "meaning": "擁有"
+  },
+  {
+    "word": "owner",
+    "pos": "n.",
+    "meaning": "物主"
+  },
+  {
+    "word": "ox",
+    "pos": "n.",
+    "meaning": "公牛"
+  },
+  {
+    "word": "pack",
+    "pos": "v.",
+    "meaning": "打包"
+  },
+  {
+    "word": "package",
+    "pos": "n.",
+    "meaning": "包裹"
+  },
+  {
+    "word": "page",
+    "pos": "n.",
+    "meaning": "頁"
+  },
+  {
+    "word": "pain",
+    "pos": "n.",
+    "meaning": "痛苦"
+  },
+  {
+    "word": "painful",
+    "pos": "adj.",
+    "meaning": "痛苦的"
+  },
+  {
+    "word": "paint",
+    "pos": "v.",
+    "meaning": "畫圖"
+  },
+  {
+    "word": "painter",
+    "pos": "n.",
+    "meaning": "畫家"
+  },
+  {
+    "word": "pair",
+    "pos": "n.",
+    "meaning": "一對"
+  },
+  {
+    "word": "pajamas",
+    "pos": "n.",
+    "meaning": "睡衣"
+  },
+  {
+    "word": "pale",
+    "pos": "adj.",
+    "meaning": "蒼白的"
+  },
+  {
+    "word": "pan",
+    "pos": "n.",
+    "meaning": "平底鍋"
+  },
+  {
+    "word": "panda",
+    "pos": "n.",
+    "meaning": "貓熊"
+  },
+  {
+    "word": "pants",
+    "pos": "n.",
+    "meaning": "褲子"
+  },
+  {
+    "word": "papaya",
+    "pos": "n.",
+    "meaning": "木瓜"
+  },
+  {
+    "word": "paper",
+    "pos": "n.",
+    "meaning": "紙"
+  },
+  {
+    "word": "pardon",
+    "pos": "n.",
+    "meaning": "原諒"
+  },
+  {
+    "word": "parent",
+    "pos": "n.",
+    "meaning": "父親(或母親)"
+  },
+  {
+    "word": "park",
+    "pos": "n.",
+    "meaning": "公園"
+  },
+  {
+    "word": "parrot",
+    "pos": "n.",
+    "meaning": "鸚鵡"
+  },
+  {
+    "word": "part",
+    "pos": "n.",
+    "meaning": "部分"
+  },
+  {
+    "word": "particular",
+    "pos": "adj.",
+    "meaning": "特別的"
+  },
+  {
+    "word": "partner",
+    "pos": "n.",
+    "meaning": "夥伴"
+  },
+  {
+    "word": "party",
+    "pos": "n.",
+    "meaning": "派對"
+  },
+  {
+    "word": "pass",
+    "pos": "v.",
+    "meaning": "通過"
+  },
+  {
+    "word": "passenger",
+    "pos": "n.",
+    "meaning": "乘客"
+  },
+  {
+    "word": "past",
+    "pos": "adj.",
+    "meaning": "過去的"
+  },
+  {
+    "word": "paste",
+    "pos": "n.",
+    "meaning": "麵糰"
+  },
+  {
+    "word": "path",
+    "pos": "n.",
+    "meaning": "小徑"
+  },
+  {
+    "word": "patient",
+    "pos": "n.",
+    "meaning": "病人"
+  },
+  {
+    "word": "pattern",
+    "pos": "n.",
+    "meaning": "模式"
+  },
+  {
+    "word": "pause",
+    "pos": "n.",
+    "meaning": "停頓"
+  },
+  {
+    "word": "pay",
+    "pos": "v.",
+    "meaning": "付款"
+  },
+  {
+    "word": "peace",
+    "pos": "n.",
+    "meaning": "和平"
+  },
+  {
+    "word": "peaceful",
+    "pos": "adj.",
+    "meaning": "和平的"
+  },
+  {
+    "word": "peach",
+    "pos": "n.",
+    "meaning": "桃子"
+  },
+  {
+    "word": "pear",
+    "pos": "n.",
+    "meaning": "梨子"
+  },
+  {
+    "word": "peanut",
+    "pos": "n.",
+    "meaning": "花生"
+  },
+  {
+    "word": "pen",
+    "pos": "n.",
+    "meaning": "筆"
+  },
+  {
+    "word": "pencil",
+    "pos": "n.",
+    "meaning": "鉛筆"
+  },
+  {
+    "word": "people",
+    "pos": "n.",
+    "meaning": "人"
+  },
+  {
+    "word": "pepper",
+    "pos": "n.",
+    "meaning": "胡椒粉"
+  },
+  {
+    "word": "perfect",
+    "pos": "adj.",
+    "meaning": "完美的"
+  },
+  {
+    "word": "perhaps",
+    "pos": "adv.",
+    "meaning": "也許"
+  },
+  {
+    "word": "period",
+    "pos": "n.",
+    "meaning": "一段時間"
+  },
+  {
+    "word": "personal",
+    "pos": "adj.",
+    "meaning": "個人的"
+  },
+  {
+    "word": "pet",
+    "pos": "n.",
+    "meaning": "寵物"
+  },
+  {
+    "word": "photo",
+    "pos": "n.",
+    "meaning": "照片"
+  },
+  {
+    "word": "physics",
+    "pos": "n.",
+    "meaning": "物理"
+  },
+  {
+    "word": "piano",
+    "pos": "n.",
+    "meaning": "鋼琴"
+  },
+  {
+    "word": "pick",
+    "pos": "v.",
+    "meaning": "挑選"
+  },
+  {
+    "word": "picnic",
+    "pos": "n.",
+    "meaning": "野餐"
+  },
+  {
+    "word": "picture",
+    "pos": "n.",
+    "meaning": "照片"
+  },
+  {
+    "word": "pie",
+    "pos": "n.",
+    "meaning": "派"
+  },
+  {
+    "word": "piece",
+    "pos": "n.",
+    "meaning": "一張"
+  },
+  {
+    "word": "pig",
+    "pos": "n.",
+    "meaning": "豬"
+  },
+  {
+    "word": "pigeon",
+    "pos": "n.",
+    "meaning": "鴿子"
+  },
+  {
+    "word": "pile",
+    "pos": "n.",
+    "meaning": "堆"
+  },
+  {
+    "word": "pillow",
+    "pos": "n.",
+    "meaning": "枕頭"
+  },
+  {
+    "word": "pin",
+    "pos": "n.",
+    "meaning": "別針"
+  },
+  {
+    "word": "pineapple",
+    "pos": "n.",
+    "meaning": "鳳梨"
+  },
+  {
+    "word": "pink",
+    "pos": "adj.",
+    "meaning": "粉紅色的"
+  },
+  {
+    "word": "pipe",
+    "pos": "n.",
+    "meaning": "煙斗"
+  },
+  {
+    "word": "pizza",
+    "pos": "n.",
+    "meaning": "披薩"
+  },
+  {
+    "word": "place",
+    "pos": "n.",
+    "meaning": "地方"
+  },
+  {
+    "word": "plain",
+    "pos": "n.",
+    "meaning": "平原"
+  },
+  {
+    "word": "plan",
+    "pos": "n.",
+    "meaning": "計畫"
+  },
+  {
+    "word": "planet",
+    "pos": "n.",
+    "meaning": "行星"
+  },
+  {
+    "word": "plant",
+    "pos": "n.",
+    "meaning": "植物"
+  },
+  {
+    "word": "plate",
+    "pos": "n.",
+    "meaning": "盤子"
+  },
+  {
+    "word": "platform",
+    "pos": "n.",
+    "meaning": "月臺"
+  },
+  {
+    "word": "play",
+    "pos": "v.",
+    "meaning": "玩"
+  },
+  {
+    "word": "player",
+    "pos": "n.",
+    "meaning": "運動員"
+  },
+  {
+    "word": "playground",
+    "pos": "n.",
+    "meaning": "操場"
+  },
+  {
+    "word": "pleasant",
+    "pos": "adj.",
+    "meaning": "舒適的"
+  },
+  {
+    "word": "please",
+    "pos": "v.",
+    "meaning": "請"
+  },
+  {
+    "word": "plus",
+    "pos": "prep.",
+    "meaning": "加"
+  },
+  {
+    "word": "pocket",
+    "pos": "n.",
+    "meaning": "口袋"
+  },
+  {
+    "word": "poem",
+    "pos": "n.",
+    "meaning": "詩"
+  },
+  {
+    "word": "poet",
+    "pos": "n.",
+    "meaning": "詩人"
+  },
+  {
+    "word": "point",
+    "pos": "v.",
+    "meaning": "指出"
+  },
+  {
+    "word": "poison",
+    "pos": "n.",
+    "meaning": "毒藥"
+  },
+  {
+    "word": "police",
+    "pos": "n.",
+    "meaning": "警察"
+  },
+  {
+    "word": "polite",
+    "pos": "adj.",
+    "meaning": "有禮貌的"
+  },
+  {
+    "word": "pollute",
+    "pos": "v.",
+    "meaning": "汙染"
+  },
+  {
+    "word": "pollution",
+    "pos": "n.",
+    "meaning": "汙染"
+  },
+  {
+    "word": "pond",
+    "pos": "n.",
+    "meaning": "池塘"
+  },
+  {
+    "word": "pool",
+    "pos": "n.",
+    "meaning": "水塘"
+  },
+  {
+    "word": "poor",
+    "pos": "adj.",
+    "meaning": "貧窮的"
+  },
+  {
+    "word": "popcorn",
+    "pos": "n.",
+    "meaning": "爆米花"
+  },
+  {
+    "word": "popular",
+    "pos": "adj.",
+    "meaning": "受歡迎的"
+  },
+  {
+    "word": "population",
+    "pos": "n.",
+    "meaning": "人口"
+  },
+  {
+    "word": "pork",
+    "pos": "n.",
+    "meaning": "豬肉"
+  },
+  {
+    "word": "port",
+    "pos": "n.",
+    "meaning": "港口"
+  },
+  {
+    "word": "pose",
+    "pos": "n.",
+    "meaning": "姿勢"
+  },
+  {
+    "word": "position",
+    "pos": "n.",
+    "meaning": "位置"
+  },
+  {
+    "word": "positive",
+    "pos": "adj.",
+    "meaning": "肯定的"
+  },
+  {
+    "word": "possible",
+    "pos": "adj.",
+    "meaning": "有可能的"
+  },
+  {
+    "word": "post",
+    "pos": "n.",
+    "meaning": "郵件"
+  },
+  {
+    "word": "pot",
+    "pos": "n.",
+    "meaning": "鍋"
+  },
+  {
+    "word": "potato",
+    "pos": "n.",
+    "meaning": "馬鈴薯"
+  },
+  {
+    "word": "pound",
+    "pos": "n.",
+    "meaning": "磅"
+  },
+  {
+    "word": "powder",
+    "pos": "n.",
+    "meaning": "粉末"
+  },
+  {
+    "word": "power",
+    "pos": "n.",
+    "meaning": "力量"
+  },
+  {
+    "word": "practice",
+    "pos": "n.",
+    "meaning": "練習"
+  },
+  {
+    "word": "praise",
+    "pos": "n.",
+    "meaning": "讚美"
+  },
+  {
+    "word": "pray",
+    "pos": "v.",
+    "meaning": "禱告"
+  },
+  {
+    "word": "precious",
+    "pos": "adj.",
+    "meaning": "珍貴的"
+  },
+  {
+    "word": "prefer",
+    "pos": "v.",
+    "meaning": "較喜歡"
+  },
+  {
+    "word": "prepare",
+    "pos": "v.",
+    "meaning": "準備"
+  },
+  {
+    "word": "presence",
+    "pos": "n.",
+    "meaning": "存在"
+  },
+  {
+    "word": "present",
+    "pos": "adj.",
+    "meaning": "現在的"
+  },
+  {
+    "word": "president",
+    "pos": "n.",
+    "meaning": "總統；校長"
+  },
+  {
+    "word": "pressure",
+    "pos": "n.",
+    "meaning": "壓力"
+  },
+  {
+    "word": "pretty",
+    "pos": "adj.",
+    "meaning": "漂亮的"
+  },
+  {
+    "word": "price",
+    "pos": "n.",
+    "meaning": "價格"
+  },
+  {
+    "word": "pride",
+    "pos": "n.",
+    "meaning": "驕傲"
+  },
+  {
+    "word": "priest",
+    "pos": "n.",
+    "meaning": "神父"
+  },
+  {
+    "word": "primary",
+    "pos": "adj.",
+    "meaning": "主要的"
+  },
+  {
+    "word": "prince",
+    "pos": "n.",
+    "meaning": "王子"
+  },
+  {
+    "word": "princess",
+    "pos": "n.",
+    "meaning": "公主"
+  },
+  {
+    "word": "principal",
+    "pos": "n.",
+    "meaning": "原則"
+  },
+  {
+    "word": "print",
+    "pos": "v.",
+    "meaning": "印刷"
+  },
+  {
+    "word": "prison",
+    "pos": "n.",
+    "meaning": "監獄"
+  },
+  {
+    "word": "private",
+    "pos": "adj.",
+    "meaning": "私人的"
+  },
+  {
+    "word": "prize",
+    "pos": "n.",
+    "meaning": "獎"
+  },
+  {
+    "word": "probably",
+    "pos": "adv.",
+    "meaning": "或許"
+  },
+  {
+    "word": "problem",
+    "pos": "n.",
+    "meaning": "問題"
+  },
+  {
+    "word": "produce",
+    "pos": "v.",
+    "meaning": "製造"
+  },
+  {
+    "word": "production",
+    "pos": "n.",
+    "meaning": "製造"
+  },
+  {
+    "word": "professor",
+    "pos": "n.",
+    "meaning": "教授"
+  },
+  {
+    "word": "program",
+    "pos": "n.",
+    "meaning": "節目"
+  },
+  {
+    "word": "progress",
+    "pos": "n.",
+    "meaning": "進步"
+  },
+  {
+    "word": "project",
+    "pos": "n.",
+    "meaning": "方案"
+  },
+  {
+    "word": "promise",
+    "pos": "n.",
+    "meaning": "承諾"
+  },
+  {
+    "word": "pronounce",
+    "pos": "v.",
+    "meaning": "發音"
+  },
+  {
+    "word": "protect",
+    "pos": "v.",
+    "meaning": "保護"
+  },
+  {
+    "word": "proud",
+    "pos": "adj.",
+    "meaning": "驕傲的"
+  },
+  {
+    "word": "prove",
+    "pos": "v.",
+    "meaning": "證明"
+  },
+  {
+    "word": "provide",
+    "pos": "v.",
+    "meaning": "提供"
+  },
+  {
+    "word": "public",
+    "pos": "adj.",
+    "meaning": "公共的"
+  },
+  {
+    "word": "pull",
+    "pos": "v.",
+    "meaning": "拉"
+  },
+  {
+    "word": "pump",
+    "pos": "n.",
+    "meaning": "抽水機"
+  },
+  {
+    "word": "pumpkin",
+    "pos": "n.",
+    "meaning": "南瓜"
+  },
+  {
+    "word": "punish",
+    "pos": "v.",
+    "meaning": "處罰"
+  },
+  {
+    "word": "puppy",
+    "pos": "n.",
+    "meaning": "小狗"
+  },
+  {
+    "word": "purple",
+    "pos": "adj.",
+    "meaning": "紫色的"
+  },
+  {
+    "word": "purpose",
+    "pos": "n.",
+    "meaning": "目的"
+  },
+  {
+    "word": "purse",
+    "pos": "n.",
+    "meaning": "錢包"
+  },
+  {
+    "word": "push",
+    "pos": "v.",
+    "meaning": "推"
+  },
+  {
+    "word": "put",
+    "pos": "v.",
+    "meaning": "放置"
+  },
+  {
+    "word": "puzzle",
+    "pos": "n.",
+    "meaning": "謎題"
+  },
+  {
+    "word": "quality",
+    "pos": "n.",
+    "meaning": "品質"
+  },
+  {
+    "word": "quantity",
+    "pos": "n.",
+    "meaning": "量"
+  },
+  {
+    "word": "quarter",
+    "pos": "n.",
+    "meaning": "四分之一"
+  },
+  {
+    "word": "queen",
+    "pos": "n.",
+    "meaning": "女王"
+  },
+  {
+    "word": "question",
+    "pos": "n.",
+    "meaning": "問題"
+  },
+  {
+    "word": "quick",
+    "pos": "adj.",
+    "meaning": "迅速的"
+  },
+  {
+    "word": "quiet",
+    "pos": "adj.",
+    "meaning": "安靜的"
+  },
+  {
+    "word": "quit",
+    "pos": "v.",
+    "meaning": "停止"
+  },
+  {
+    "word": "quite",
+    "pos": "adv.",
+    "meaning": "相當地"
+  },
+  {
+    "word": "quiz",
+    "pos": "n.",
+    "meaning": "小考"
+  },
+  {
+    "word": "rabbit",
+    "pos": "n.",
+    "meaning": "兔子"
+  },
+  {
+    "word": "race",
+    "pos": "n.",
+    "meaning": "賽跑"
+  },
+  {
+    "word": "radio",
+    "pos": "n.",
+    "meaning": "收音機"
+  },
+  {
+    "word": "railroad",
+    "pos": "n.",
+    "meaning": "鐵路"
+  },
+  {
+    "word": "rain",
+    "pos": "n.",
+    "meaning": "雨"
+  },
+  {
+    "word": "rainbow",
+    "pos": "n.",
+    "meaning": "彩虹"
+  },
+  {
+    "word": "rainy",
+    "pos": "adj.",
+    "meaning": "多雨的"
+  },
+  {
+    "word": "raise",
+    "pos": "v.",
+    "meaning": "增加"
+  },
+  {
+    "word": "range",
+    "pos": "n.",
+    "meaning": "範圍"
+  },
+  {
+    "word": "rare",
+    "pos": "adj.",
+    "meaning": "稀少的"
+  },
+  {
+    "word": "rat",
+    "pos": "n.",
+    "meaning": "老鼠"
+  },
+  {
+    "word": "rather",
+    "pos": "adv.",
+    "meaning": "稍微"
+  },
+  {
+    "word": "reach",
+    "pos": "v.",
+    "meaning": "到達"
+  },
+  {
+    "word": "read",
+    "pos": "v.",
+    "meaning": "閱讀"
+  },
+  {
+    "word": "ready",
+    "pos": "adj.",
+    "meaning": "準備好的"
+  },
+  {
+    "word": "real",
+    "pos": "adj.",
+    "meaning": "真的"
+  },
+  {
+    "word": "realize",
+    "pos": "v.",
+    "meaning": "瞭解"
+  },
+  {
+    "word": "really",
+    "pos": "adv.",
+    "meaning": "真實地"
+  },
+  {
+    "word": "reason",
+    "pos": "n.",
+    "meaning": "理由"
+  },
+  {
+    "word": "receive",
+    "pos": "v.",
+    "meaning": "收到"
+  },
+  {
+    "word": "record",
+    "pos": "n.",
+    "meaning": "記錄"
+  },
+  {
+    "word": "recover",
+    "pos": "v.",
+    "meaning": "康復"
+  },
+  {
+    "word": "rectangle",
+    "pos": "n.",
+    "meaning": "長方形"
+  },
+  {
+    "word": "recycle",
+    "pos": "v.",
+    "meaning": "回收"
+  },
+  {
+    "word": "red",
+    "pos": "adj.",
+    "meaning": "紅色的"
+  },
+  {
+    "word": "refrigerator",
+    "pos": "n.",
+    "meaning": "冰箱"
+  },
+  {
+    "word": "refuse",
+    "pos": "v.",
+    "meaning": "拒絕"
+  },
+  {
+    "word": "regard",
+    "pos": "v.",
+    "meaning": "認為"
+  },
+  {
+    "word": "regret",
+    "pos": "n.",
+    "meaning": "後悔"
+  },
+  {
+    "word": "regular",
+    "pos": "adj.",
+    "meaning": "規律的"
+  },
+  {
+    "word": "reject",
+    "pos": "v.",
+    "meaning": "拒絕"
+  },
+  {
+    "word": "relation",
+    "pos": "n.",
+    "meaning": "關係"
+  },
+  {
+    "word": "relative",
+    "pos": "n.",
+    "meaning": "親戚"
+  },
+  {
+    "word": "remember",
+    "pos": "v.",
+    "meaning": "記得"
+  },
+  {
+    "word": "remind",
+    "pos": "v.",
+    "meaning": "提醒"
+  },
+  {
+    "word": "rent",
+    "pos": "v.",
+    "meaning": "租借"
+  },
+  {
+    "word": "repair",
+    "pos": "v.",
+    "meaning": "修理"
+  },
+  {
+    "word": "repeat",
+    "pos": "v.",
+    "meaning": "重複"
+  },
+  {
+    "word": "reply",
+    "pos": "v.",
+    "meaning": "回應"
+  },
+  {
+    "word": "report",
+    "pos": "n.",
+    "meaning": "報告"
+  },
+  {
+    "word": "reporter",
+    "pos": "n.",
+    "meaning": "記者"
+  },
+  {
+    "word": "require",
+    "pos": "v.",
+    "meaning": "需要"
+  },
+  {
+    "word": "respect",
+    "pos": "n.",
+    "meaning": "尊重"
+  },
+  {
+    "word": "responsible",
+    "pos": "adj.",
+    "meaning": "有責任的"
+  },
+  {
+    "word": "rest",
+    "pos": "n.",
+    "meaning": "休息"
+  },
+  {
+    "word": "restaurant",
+    "pos": "n.",
+    "meaning": "餐廳"
+  },
+  {
+    "word": "restroom",
+    "pos": "n.",
+    "meaning": "洗手間"
+  },
+  {
+    "word": "result",
+    "pos": "n.",
+    "meaning": "結果"
+  },
+  {
+    "word": "return",
+    "pos": "v.",
+    "meaning": "歸來"
+  },
+  {
+    "word": "review",
+    "pos": "v.",
+    "meaning": "複習"
+  },
+  {
+    "word": "revise",
+    "pos": "v.",
+    "meaning": "改變"
+  },
+  {
+    "word": "rice",
+    "pos": "n.",
+    "meaning": "米"
+  },
+  {
+    "word": "rich",
+    "pos": "adj.",
+    "meaning": "有錢的"
+  },
+  {
+    "word": "ride",
+    "pos": "v.",
+    "meaning": "騎"
+  },
+  {
+    "word": "right",
+    "pos": "adj.",
+    "meaning": "正確的"
+  },
+  {
+    "word": "ring",
+    "pos": "n.",
+    "meaning": "戒指"
+  },
+  {
+    "word": "rise",
+    "pos": "v.",
+    "meaning": "上升"
+  },
+  {
+    "word": "river",
+    "pos": "n.",
+    "meaning": "河流"
+  },
+  {
+    "word": "road",
+    "pos": "n.",
+    "meaning": "道路"
+  },
+  {
+    "word": "rob",
+    "pos": "v.",
+    "meaning": "搶劫"
+  },
+  {
+    "word": "robot",
+    "pos": "n.",
+    "meaning": "機器人"
+  },
+  {
+    "word": "rock",
+    "pos": "n.",
+    "meaning": "石塊"
+  },
+  {
+    "word": "role",
+    "pos": "n.",
+    "meaning": "角色"
+  },
+  {
+    "word": "roll",
+    "pos": "v.",
+    "meaning": "滾動"
+  },
+  {
+    "word": "roof",
+    "pos": "n.",
+    "meaning": "屋頂"
+  },
+  {
+    "word": "room",
+    "pos": "n.",
+    "meaning": "房間"
+  },
+  {
+    "word": "root",
+    "pos": "n.",
+    "meaning": "根"
+  },
+  {
+    "word": "rope",
+    "pos": "n.",
+    "meaning": "繩子"
+  },
+  {
+    "word": "rose",
+    "pos": "n.",
+    "meaning": "玫瑰"
+  },
+  {
+    "word": "round",
+    "pos": "adj.",
+    "meaning": "圓的"
+  },
+  {
+    "word": "row",
+    "pos": "n.",
+    "meaning": "一排"
+  },
+  {
+    "word": "royal",
+    "pos": "adj.",
+    "meaning": "皇室的"
+  },
+  {
+    "word": "rub",
+    "pos": "v.",
+    "meaning": "摩擦"
+  },
+  {
+    "word": "rubber",
+    "pos": "n.",
+    "meaning": "橡膠"
+  },
+  {
+    "word": "rude",
+    "pos": "adj.",
+    "meaning": "粗魯的"
+  },
+  {
+    "word": "ruin",
+    "pos": "v.",
+    "meaning": "毀壞"
+  },
+  {
+    "word": "rule",
+    "pos": "v.",
+    "meaning": "統治"
+  },
+  {
+    "word": "ruler",
+    "pos": "n.",
+    "meaning": "統治者；尺"
+  },
+  {
+    "word": "run",
+    "pos": "v.",
+    "meaning": "跑步"
+  },
+  {
+    "word": "rush",
+    "pos": "v.",
+    "meaning": "衝進"
+  },
+  {
+    "word": "sad",
+    "pos": "adj.",
+    "meaning": "悲傷的"
+  },
+  {
+    "word": "safe",
+    "pos": "adj.",
+    "meaning": "安全的"
+  },
+  {
+    "word": "safety",
+    "pos": "n.",
+    "meaning": "安全"
+  },
+  {
+    "word": "sail",
+    "pos": "v.",
+    "meaning": "航行"
+  },
+  {
+    "word": "sailor",
+    "pos": "n.",
+    "meaning": "水手"
+  },
+  {
+    "word": "salad",
+    "pos": "n.",
+    "meaning": "沙拉"
+  },
+  {
+    "word": "sale",
+    "pos": "n.",
+    "meaning": "出售"
+  },
+  {
+    "word": "salt",
+    "pos": "n.",
+    "meaning": "鹽"
+  },
+  {
+    "word": "same",
+    "pos": "adj.",
+    "meaning": "相同的"
+  },
+  {
+    "word": "sample",
+    "pos": "n.",
+    "meaning": "樣品"
+  },
+  {
+    "word": "sand",
+    "pos": "n.",
+    "meaning": "沙"
+  },
+  {
+    "word": "sandwich",
+    "pos": "n.",
+    "meaning": "三明治"
+  },
+  {
+    "word": "satisfy",
+    "pos": "v.",
+    "meaning": "滿意"
+  },
+  {
+    "word": "Saturday",
+    "pos": "n.",
+    "meaning": "星期六"
+  },
+  {
+    "word": "sauce",
+    "pos": "n.",
+    "meaning": "醬料"
+  },
+  {
+    "word": "save",
+    "pos": "v.",
+    "meaning": "拯救"
+  },
+  {
+    "word": "say",
+    "pos": "v.",
+    "meaning": "說"
+  },
+  {
+    "word": "scare",
+    "pos": "v.",
+    "meaning": "(使)害怕"
+  },
+  {
+    "word": "scarf",
+    "pos": "n.",
+    "meaning": "圍巾"
+  },
+  {
+    "word": "scene",
+    "pos": "n.",
+    "meaning": "風景"
+  },
+  {
+    "word": "scenery",
+    "pos": "n.",
+    "meaning": "景色"
+  },
+  {
+    "word": "school",
+    "pos": "n.",
+    "meaning": "學校"
+  },
+  {
+    "word": "science",
+    "pos": "n.",
+    "meaning": "科學"
+  },
+  {
+    "word": "scientist",
+    "pos": "n.",
+    "meaning": "科學家"
+  },
+  {
+    "word": "scooter",
+    "pos": "n.",
+    "meaning": "摩托車"
+  },
+  {
+    "word": "score",
+    "pos": "n.",
+    "meaning": "得分"
+  },
+  {
+    "word": "screen",
+    "pos": "n.",
+    "meaning": "螢幕"
+  },
+  {
+    "word": "sea",
+    "pos": "n.",
+    "meaning": "海"
+  },
+  {
+    "word": "seafood",
+    "pos": "n.",
+    "meaning": "海鮮"
+  },
+  {
+    "word": "search",
+    "pos": "v.",
+    "meaning": "搜索"
+  },
+  {
+    "word": "season",
+    "pos": "n.",
+    "meaning": "季節"
+  },
+  {
+    "word": "seat",
+    "pos": "n.",
+    "meaning": "座位"
+  },
+  {
+    "word": "second",
+    "pos": "adj.",
+    "meaning": "第二的"
+  },
+  {
+    "word": "secret",
+    "pos": "n.",
+    "meaning": "祕密"
+  },
+  {
+    "word": "secretary",
+    "pos": "n.",
+    "meaning": "祕書"
+  },
+  {
+    "word": "section",
+    "pos": "n.",
+    "meaning": "部分"
+  },
+  {
+    "word": "see",
+    "pos": "v.",
+    "meaning": "看見"
+  },
+  {
+    "word": "seed",
+    "pos": "n.",
+    "meaning": "種子"
+  },
+  {
+    "word": "seek",
+    "pos": "v.",
+    "meaning": "尋找"
+  },
+  {
+    "word": "seem",
+    "pos": "v.",
+    "meaning": "似乎"
+  },
+  {
+    "word": "seesaw",
+    "pos": "n.",
+    "meaning": "蹺蹺板"
+  },
+  {
+    "word": "seldom",
+    "pos": "adv.",
+    "meaning": "不常"
+  },
+  {
+    "word": "select",
+    "pos": "v.",
+    "meaning": "挑選"
+  },
+  {
+    "word": "self",
+    "pos": "n.",
+    "meaning": "自我"
+  },
+  {
+    "word": "selfish",
+    "pos": "adj.",
+    "meaning": "自私的"
+  },
+  {
+    "word": "sell",
+    "pos": "v.",
+    "meaning": "販賣"
+  },
+  {
+    "word": "semester",
+    "pos": "n.",
+    "meaning": "學期"
+  },
+  {
+    "word": "send",
+    "pos": "v.",
+    "meaning": "送"
+  },
+  {
+    "word": "sense",
+    "pos": "n.",
+    "meaning": "感覺官能"
+  },
+  {
+    "word": "sentence",
+    "pos": "n.",
+    "meaning": "句子"
+  },
+  {
+    "word": "September",
+    "pos": "n.",
+    "meaning": "九月"
+  },
+  {
+    "word": "serious",
+    "pos": "adj.",
+    "meaning": "嚴重的"
+  },
+  {
+    "word": "servant",
+    "pos": "n.",
+    "meaning": "僕人"
+  },
+  {
+    "word": "serve",
+    "pos": "v.",
+    "meaning": "服務"
+  },
+  {
+    "word": "service",
+    "pos": "n.",
+    "meaning": "服務"
+  },
+  {
+    "word": "set",
+    "pos": "n.",
+    "meaning": "一套，一組"
+  },
+  {
+    "word": "settle",
+    "pos": "v.",
+    "meaning": "解決"
+  },
+  {
+    "word": "seven",
+    "pos": "n.",
+    "meaning": "七"
+  },
+  {
+    "word": "seventeen",
+    "pos": "n.",
+    "meaning": "十七"
+  },
+  {
+    "word": "seventy",
+    "pos": "n.",
+    "meaning": "七十"
+  },
+  {
+    "word": "several",
+    "pos": "adj.",
+    "meaning": "幾個的"
+  },
+  {
+    "word": "shake",
+    "pos": "v.",
+    "meaning": "搖動"
+  },
+  {
+    "word": "shall",
+    "pos": "aux.",
+    "meaning": "將要"
+  },
+  {
+    "word": "shape",
+    "pos": "n.",
+    "meaning": "形狀"
+  },
+  {
+    "word": "share",
+    "pos": "v.",
+    "meaning": "分享"
+  },
+  {
+    "word": "shark",
+    "pos": "n.",
+    "meaning": "鯊魚"
+  },
+  {
+    "word": "sharp",
+    "pos": "adj.",
+    "meaning": "銳利的"
+  },
+  {
+    "word": "sheep",
+    "pos": "n.",
+    "meaning": "羊"
+  },
+  {
+    "word": "sheet",
+    "pos": "n.",
+    "meaning": "床單"
+  },
+  {
+    "word": "shelf",
+    "pos": "n.",
+    "meaning": "架"
+  },
+  {
+    "word": "shell",
+    "pos": "n.",
+    "meaning": "貝殼"
+  },
+  {
+    "word": "shine",
+    "pos": "v.",
+    "meaning": "照耀"
+  },
+  {
+    "word": "ship",
+    "pos": "n.",
+    "meaning": "船"
+  },
+  {
+    "word": "shirt",
+    "pos": "n.",
+    "meaning": "襯衫"
+  },
+  {
+    "word": "shock",
+    "pos": "n.",
+    "meaning": "震驚"
+  },
+  {
+    "word": "shoe",
+    "pos": "n.",
+    "meaning": "鞋子"
+  },
+  {
+    "word": "shop",
+    "pos": "n.",
+    "meaning": "商店"
+  },
+  {
+    "word": "shoot",
+    "pos": "v.",
+    "meaning": "射擊"
+  },
+  {
+    "word": "shore",
+    "pos": "n.",
+    "meaning": "岸"
+  },
+  {
+    "word": "short",
+    "pos": "adj.",
+    "meaning": "短的"
+  },
+  {
+    "word": "shorts",
+    "pos": "n.",
+    "meaning": "短褲"
+  },
+  {
+    "word": "should",
+    "pos": "aux.",
+    "meaning": "應該"
+  },
+  {
+    "word": "shoulder",
+    "pos": "n.",
+    "meaning": "肩膀"
+  },
+  {
+    "word": "shout",
+    "pos": "v.",
+    "meaning": "大聲喊叫"
+  },
+  {
+    "word": "show",
+    "pos": "v.",
+    "meaning": "展現"
+  },
+  {
+    "word": "shower",
+    "pos": "n.",
+    "meaning": "淋浴"
+  },
+  {
+    "word": "shrimp",
+    "pos": "n.",
+    "meaning": "蝦子"
+  },
+  {
+    "word": "shut",
+    "pos": "v.",
+    "meaning": "關閉"
+  },
+  {
+    "word": "shy",
+    "pos": "adj.",
+    "meaning": "害羞的"
+  },
+  {
+    "word": "sick",
+    "pos": "adj.",
+    "meaning": "生病的"
+  },
+  {
+    "word": "side",
+    "pos": "n.",
+    "meaning": "面"
+  },
+  {
+    "word": "sidewalk",
+    "pos": "n.",
+    "meaning": "人行道"
+  },
+  {
+    "word": "sight",
+    "pos": "n.",
+    "meaning": "視力"
+  },
+  {
+    "word": "sign",
+    "pos": "v.",
+    "meaning": "示意"
+  },
+  {
+    "word": "silence",
+    "pos": "n.",
+    "meaning": "沉默"
+  },
+  {
+    "word": "silent",
+    "pos": "adj.",
+    "meaning": "沉默的"
+  },
+  {
+    "word": "silk",
+    "pos": "n.",
+    "meaning": "絲"
+  },
+  {
+    "word": "silly",
+    "pos": "adj.",
+    "meaning": "傻的"
+  },
+  {
+    "word": "silver",
+    "pos": "n.",
+    "meaning": "銀"
+  },
+  {
+    "word": "similar",
+    "pos": "adj.",
+    "meaning": "相似的"
+  },
+  {
+    "word": "simple",
+    "pos": "adj.",
+    "meaning": "簡單的"
+  },
+  {
+    "word": "simply",
+    "pos": "adv.",
+    "meaning": "簡單地"
+  },
+  {
+    "word": "since",
+    "pos": "prep.",
+    "meaning": "從…時起"
+  },
+  {
+    "word": "sincere",
+    "pos": "adj.",
+    "meaning": "真誠的"
+  },
+  {
+    "word": "sing",
+    "pos": "v.",
+    "meaning": "唱歌"
+  },
+  {
+    "word": "singer",
+    "pos": "n.",
+    "meaning": "歌手"
+  },
+  {
+    "word": "single",
+    "pos": "adj.",
+    "meaning": "單一的"
+  },
+  {
+    "word": "sink",
+    "pos": "v.",
+    "meaning": "沉"
+  },
+  {
+    "word": "sir",
+    "pos": "n.",
+    "meaning": "先生"
+  },
+  {
+    "word": "sister",
+    "pos": "n.",
+    "meaning": "姊妹"
+  },
+  {
+    "word": "sit",
+    "pos": "v.",
+    "meaning": "坐"
+  },
+  {
+    "word": "six",
+    "pos": "n.",
+    "meaning": "六"
+  },
+  {
+    "word": "sixteen",
+    "pos": "n.",
+    "meaning": "十六"
+  },
+  {
+    "word": "sixty",
+    "pos": "n.",
+    "meaning": "六十"
+  },
+  {
+    "word": "size",
+    "pos": "n.",
+    "meaning": "尺碼"
+  },
+  {
+    "word": "skate",
+    "pos": "v.",
+    "meaning": "溜冰"
+  },
+  {
+    "word": "ski",
+    "pos": "v.",
+    "meaning": "滑雪"
+  },
+  {
+    "word": "skill",
+    "pos": "n.",
+    "meaning": "技巧"
+  },
+  {
+    "word": "skillful",
+    "pos": "adj.",
+    "meaning": "熟練的"
+  },
+  {
+    "word": "skin",
+    "pos": "n.",
+    "meaning": "皮膚"
+  },
+  {
+    "word": "skinny",
+    "pos": "adj.",
+    "meaning": "皮包骨的"
+  },
+  {
+    "word": "skirt",
+    "pos": "n.",
+    "meaning": "裙子"
+  },
+  {
+    "word": "sky",
+    "pos": "n.",
+    "meaning": "天空"
+  },
+  {
+    "word": "sleep",
+    "pos": "v.",
+    "meaning": "睡覺"
+  },
+  {
+    "word": "sleepy",
+    "pos": "adj.",
+    "meaning": "想睡的"
+  },
+  {
+    "word": "slender",
+    "pos": "adj.",
+    "meaning": "纖細的"
+  },
+  {
+    "word": "slide",
+    "pos": "v.",
+    "meaning": "滑動"
+  },
+  {
+    "word": "slim",
+    "pos": "adj.",
+    "meaning": "苗條的"
+  },
+  {
+    "word": "slippers",
+    "pos": "n.",
+    "meaning": "拖鞋"
+  },
+  {
+    "word": "slow",
+    "pos": "adj.",
+    "meaning": "緩慢的"
+  },
+  {
+    "word": "small",
+    "pos": "adj.",
+    "meaning": "小的"
+  },
+  {
+    "word": "smart",
+    "pos": "adj.",
+    "meaning": "聰明的"
+  },
+  {
+    "word": "smell",
+    "pos": "v.",
+    "meaning": "聞"
+  },
+  {
+    "word": "smile",
+    "pos": "v.",
+    "meaning": "微笑"
+  },
+  {
+    "word": "smoke",
+    "pos": "n.",
+    "meaning": "煙"
+  },
+  {
+    "word": "snack",
+    "pos": "n.",
+    "meaning": "點心"
+  },
+  {
+    "word": "snail",
+    "pos": "n.",
+    "meaning": "蝸牛"
+  },
+  {
+    "word": "snake",
+    "pos": "n.",
+    "meaning": "蛇"
+  },
+  {
+    "word": "sneakers",
+    "pos": "n.",
+    "meaning": "運動鞋"
+  },
+  {
+    "word": "snow",
+    "pos": "n.",
+    "meaning": "雪"
+  },
+  {
+    "word": "snowy",
+    "pos": "adj.",
+    "meaning": "下雪多的"
+  },
+  {
+    "word": "so",
+    "pos": "adv.",
+    "meaning": "如此"
+  },
+  {
+    "word": "soap",
+    "pos": "n.",
+    "meaning": "肥皂"
+  },
+  {
+    "word": "soccer",
+    "pos": "n.",
+    "meaning": "足球"
+  },
+  {
+    "word": "social",
+    "pos": "adj.",
+    "meaning": "社會的"
+  },
+  {
+    "word": "society",
+    "pos": "n.",
+    "meaning": "社會"
+  },
+  {
+    "word": "sock",
+    "pos": "n.",
+    "meaning": "襪子"
+  },
+  {
+    "word": "soda",
+    "pos": "n.",
+    "meaning": "汽水"
+  },
+  {
+    "word": "sofa",
+    "pos": "n.",
+    "meaning": "沙發"
+  },
+  {
+    "word": "soft",
+    "pos": "adj.",
+    "meaning": "軟的"
+  },
+  {
+    "word": "soldier",
+    "pos": "n.",
+    "meaning": "士兵"
+  },
+  {
+    "word": "solve",
+    "pos": "v.",
+    "meaning": "解決"
+  },
+  {
+    "word": "some",
+    "pos": "adj.",
+    "meaning": "一些的"
+  },
+  {
+    "word": "someone",
+    "pos": "pron.",
+    "meaning": "某人"
+  },
+  {
+    "word": "something",
+    "pos": "n.",
+    "meaning": "某事"
+  },
+  {
+    "word": "sometimes",
+    "pos": "adv.",
+    "meaning": "有時候"
+  },
+  {
+    "word": "somewhere",
+    "pos": "adv.",
+    "meaning": "在某處"
+  },
+  {
+    "word": "son",
+    "pos": "n.",
+    "meaning": "兒子"
+  },
+  {
+    "word": "song",
+    "pos": "n.",
+    "meaning": "歌"
+  },
+  {
+    "word": "soon",
+    "pos": "adv.",
+    "meaning": "不久"
+  },
+  {
+    "word": "sore",
+    "pos": "adj.",
+    "meaning": "疼痛的"
+  },
+  {
+    "word": "sorry",
+    "pos": "adj.",
+    "meaning": "感到抱歉的"
+  },
+  {
+    "word": "soul",
+    "pos": "n.",
+    "meaning": "靈魂"
+  },
+  {
+    "word": "sound",
+    "pos": "v.",
+    "meaning": "聽起來"
+  },
+  {
+    "word": "soup",
+    "pos": "n.",
+    "meaning": "湯"
+  },
+  {
+    "word": "sour",
+    "pos": "adj.",
+    "meaning": "酸的"
+  },
+  {
+    "word": "source",
+    "pos": "n.",
+    "meaning": "出處"
+  },
+  {
+    "word": "south",
+    "pos": "n.",
+    "meaning": "南方"
+  },
+  {
+    "word": "soy",
+    "pos": "n.",
+    "meaning": "醬油"
+  },
+  {
+    "word": "space",
+    "pos": "n.",
+    "meaning": "空間"
+  },
+  {
+    "word": "spaghetti",
+    "pos": "n.",
+    "meaning": "義大利麵"
+  },
+  {
+    "word": "speak",
+    "pos": "v.",
+    "meaning": "講話"
+  },
+  {
+    "word": "speaker",
+    "pos": "n.",
+    "meaning": "演講者"
+  },
+  {
+    "word": "special",
+    "pos": "adj.",
+    "meaning": "特別的"
+  },
+  {
+    "word": "speech",
+    "pos": "n.",
+    "meaning": "演講"
+  },
+  {
+    "word": "speed",
+    "pos": "n.",
+    "meaning": "速度"
+  },
+  {
+    "word": "spell",
+    "pos": "v.",
+    "meaning": "拼寫"
+  },
+  {
+    "word": "spend",
+    "pos": "v.",
+    "meaning": "花費(時間)"
+  },
+  {
+    "word": "spider",
+    "pos": "n.",
+    "meaning": "蜘蛛"
+  },
+  {
+    "word": "spirit",
+    "pos": "n.",
+    "meaning": "精神"
+  },
+  {
+    "word": "spoon",
+    "pos": "n.",
+    "meaning": "湯匙"
+  },
+  {
+    "word": "sport",
+    "pos": "n.",
+    "meaning": "體育活動"
+  },
+  {
+    "word": "spring",
+    "pos": "n.",
+    "meaning": "春天"
+  },
+  {
+    "word": "square",
+    "pos": "n.",
+    "meaning": "廣場"
+  },
+  {
+    "word": "stage",
+    "pos": "n.",
+    "meaning": "舞臺"
+  },
+  {
+    "word": "stair",
+    "pos": "n.",
+    "meaning": "樓梯"
+  },
+  {
+    "word": "stamp",
+    "pos": "n.",
+    "meaning": "郵票"
+  },
+  {
+    "word": "stand",
+    "pos": "v.",
+    "meaning": "站起來"
+  },
+  {
+    "word": "star",
+    "pos": "n.",
+    "meaning": "星星"
+  },
+  {
+    "word": "start",
+    "pos": "v.",
+    "meaning": "開始"
+  },
+  {
+    "word": "state",
+    "pos": "v.",
+    "meaning": "敘述"
+  },
+  {
+    "word": "station",
+    "pos": "n.",
+    "meaning": "車站"
+  },
+  {
+    "word": "stationery",
+    "pos": "n.",
+    "meaning": "文具"
+  },
+  {
+    "word": "stay",
+    "pos": "v.",
+    "meaning": "停留"
+  },
+  {
+    "word": "steak",
+    "pos": "n.",
+    "meaning": "牛排"
+  },
+  {
+    "word": "steal",
+    "pos": "v.",
+    "meaning": "偷竊"
+  },
+  {
+    "word": "steam",
+    "pos": "n.",
+    "meaning": "蒸汽"
+  },
+  {
+    "word": "step",
+    "pos": "v.",
+    "meaning": "行走"
+  },
+  {
+    "word": "still",
+    "pos": "adv.",
+    "meaning": "仍然"
+  },
+  {
+    "word": "stingy",
+    "pos": "adj.",
+    "meaning": "小氣的"
+  },
+  {
+    "word": "stomach",
+    "pos": "n.",
+    "meaning": "胃"
+  },
+  {
+    "word": "stomachache",
+    "pos": "n.",
+    "meaning": "胃痛"
+  },
+  {
+    "word": "stone",
+    "pos": "n.",
+    "meaning": "石頭"
+  },
+  {
+    "word": "stop",
+    "pos": "v.",
+    "meaning": "停"
+  },
+  {
+    "word": "store",
+    "pos": "n.",
+    "meaning": "商店"
+  },
+  {
+    "word": "storm",
+    "pos": "n.",
+    "meaning": "暴風雨"
+  },
+  {
+    "word": "story",
+    "pos": "n.",
+    "meaning": "故事"
+  },
+  {
+    "word": "stove",
+    "pos": "n.",
+    "meaning": "火爐"
+  },
+  {
+    "word": "straight",
+    "pos": "adj.",
+    "meaning": "直的"
+  },
+  {
+    "word": "strange",
+    "pos": "adj.",
+    "meaning": "奇怪的"
+  },
+  {
+    "word": "stranger",
+    "pos": "n.",
+    "meaning": "陌生人"
+  },
+  {
+    "word": "straw",
+    "pos": "n.",
+    "meaning": "稻草"
+  },
+  {
+    "word": "strawberry",
+    "pos": "n.",
+    "meaning": "草莓"
+  },
+  {
+    "word": "stream",
+    "pos": "n.",
+    "meaning": "小河"
+  },
+  {
+    "word": "street",
+    "pos": "n.",
+    "meaning": "街道"
+  },
+  {
+    "word": "strike",
+    "pos": "n.",
+    "meaning": "罷工"
+  },
+  {
+    "word": "strong",
+    "pos": "adj.",
+    "meaning": "強壯的"
+  },
+  {
+    "word": "student",
+    "pos": "n.",
+    "meaning": "學生"
+  },
+  {
+    "word": "study",
+    "pos": "v.",
+    "meaning": "學習"
+  },
+  {
+    "word": "stupid",
+    "pos": "adj.",
+    "meaning": "笨的"
+  },
+  {
+    "word": "style",
+    "pos": "n.",
+    "meaning": "風格"
+  },
+  {
+    "word": "subject",
+    "pos": "n.",
+    "meaning": "科目"
+  },
+  {
+    "word": "subway",
+    "pos": "n.",
+    "meaning": "地鐵"
+  },
+  {
+    "word": "succeed",
+    "pos": "v.",
+    "meaning": "成功"
+  },
+  {
+    "word": "success",
+    "pos": "n.",
+    "meaning": "成功"
+  },
+  {
+    "word": "successful",
+    "pos": "adj.",
+    "meaning": "成功的"
+  },
+  {
+    "word": "such",
+    "pos": "det.",
+    "meaning": "如此的"
+  },
+  {
+    "word": "sudden",
+    "pos": "adj.",
+    "meaning": "突然的"
+  },
+  {
+    "word": "sugar",
+    "pos": "n.",
+    "meaning": "糖"
+  },
+  {
+    "word": "suggest",
+    "pos": "v.",
+    "meaning": "建議"
+  },
+  {
+    "word": "suit",
+    "pos": "v.",
+    "meaning": "適合"
+  },
+  {
+    "word": "summer",
+    "pos": "n.",
+    "meaning": "夏天"
+  },
+  {
+    "word": "sun",
+    "pos": "n.",
+    "meaning": "太陽"
+  },
+  {
+    "word": "Sunday",
+    "pos": "n.",
+    "meaning": "星期天"
+  },
+  {
+    "word": "sunny",
+    "pos": "adj.",
+    "meaning": "陽光充足的"
+  },
+  {
+    "word": "super",
+    "pos": "adj.",
+    "meaning": "極好的"
+  },
+  {
+    "word": "supermarket",
+    "pos": "n.",
+    "meaning": "超市"
+  },
+  {
+    "word": "supper",
+    "pos": "n.",
+    "meaning": "晚餐"
+  },
+  {
+    "word": "supply",
+    "pos": "v.",
+    "meaning": "提供"
+  },
+  {
+    "word": "support",
+    "pos": "v.",
+    "meaning": "支持"
+  },
+  {
+    "word": "sure",
+    "pos": "adj.",
+    "meaning": "確定的"
+  },
+  {
+    "word": "surf",
+    "pos": "v.",
+    "meaning": "衝浪"
+  },
+  {
+    "word": "surface",
+    "pos": "n.",
+    "meaning": "表面"
+  },
+  {
+    "word": "surprise",
+    "pos": "v.",
+    "meaning": "驚訝"
+  },
+  {
+    "word": "surprised",
+    "pos": "adj.",
+    "meaning": "感到驚訝的"
+  },
+  {
+    "word": "survive",
+    "pos": "v.",
+    "meaning": "生存"
+  },
+  {
+    "word": "swallow",
+    "pos": "v.",
+    "meaning": "吞嚥"
+  },
+  {
+    "word": "swan",
+    "pos": "n.",
+    "meaning": "天鵝"
+  },
+  {
+    "word": "sweater",
+    "pos": "n.",
+    "meaning": "毛衣"
+  },
+  {
+    "word": "sweep",
+    "pos": "v.",
+    "meaning": "清掃"
+  },
+  {
+    "word": "sweet",
+    "pos": "adj.",
+    "meaning": "甜的"
+  },
+  {
+    "word": "swim",
+    "pos": "v.",
+    "meaning": "游泳"
+  },
+  {
+    "word": "swing",
+    "pos": "v.",
+    "meaning": "搖擺"
+  },
+  {
+    "word": "symbol",
+    "pos": "n.",
+    "meaning": "象徵"
+  },
+  {
+    "word": "system",
+    "pos": "n.",
+    "meaning": "系統"
+  },
+  {
+    "word": "table",
+    "pos": "n.",
+    "meaning": "桌子"
+  },
+  {
+    "word": "tail",
+    "pos": "n.",
+    "meaning": "尾巴"
+  },
+  {
+    "word": "take",
+    "pos": "v.",
+    "meaning": "拿"
+  },
+  {
+    "word": "tale",
+    "pos": "n.",
+    "meaning": "故事"
+  },
+  {
+    "word": "talent",
+    "pos": "n.",
+    "meaning": "才能"
+  },
+  {
+    "word": "talk",
+    "pos": "v.",
+    "meaning": "說話"
+  },
+  {
+    "word": "talkative",
+    "pos": "adj.",
+    "meaning": "多話的"
+  },
+  {
+    "word": "tall",
+    "pos": "adj.",
+    "meaning": "高的"
+  },
+  {
+    "word": "tangerine",
+    "pos": "n.",
+    "meaning": "橘子"
+  },
+  {
+    "word": "tank",
+    "pos": "n.",
+    "meaning": "坦克"
+  },
+  {
+    "word": "tape",
+    "pos": "n.",
+    "meaning": "錄音帶"
+  },
+  {
+    "word": "task",
+    "pos": "n.",
+    "meaning": "任務"
+  },
+  {
+    "word": "taste",
+    "pos": "n.",
+    "meaning": "味道"
+  },
+  {
+    "word": "taxi",
+    "pos": "n.",
+    "meaning": "計程車"
+  },
+  {
+    "word": "tea",
+    "pos": "n.",
+    "meaning": "茶"
+  },
+  {
+    "word": "teach",
+    "pos": "v.",
+    "meaning": "教導"
+  },
+  {
+    "word": "teacher",
+    "pos": "n.",
+    "meaning": "老師"
+  },
+  {
+    "word": "team",
+    "pos": "n.",
+    "meaning": "隊伍"
+  },
+  {
+    "word": "teapot",
+    "pos": "n.",
+    "meaning": "茶壺"
+  },
+  {
+    "word": "tear",
+    "pos": "n.",
+    "meaning": "眼淚"
+  },
+  {
+    "word": "teenager",
+    "pos": "n.",
+    "meaning": "青少年"
+  },
+  {
+    "word": "telephone",
+    "pos": "n.",
+    "meaning": "電話"
+  },
+  {
+    "word": "television",
+    "pos": "n.",
+    "meaning": "電視"
+  },
+  {
+    "word": "tell",
+    "pos": "v.",
+    "meaning": "說"
+  },
+  {
+    "word": "temperature",
+    "pos": "n.",
+    "meaning": "溫度"
+  },
+  {
+    "word": "temple",
+    "pos": "n.",
+    "meaning": "廟宇"
+  },
+  {
+    "word": "ten",
+    "pos": "n.",
+    "meaning": "十"
+  },
+  {
+    "word": "tennis",
+    "pos": "n.",
+    "meaning": "網球"
+  },
+  {
+    "word": "tent",
+    "pos": "n.",
+    "meaning": "帳篷"
+  },
+  {
+    "word": "term",
+    "pos": "n.",
+    "meaning": "任期"
+  },
+  {
+    "word": "terrible",
+    "pos": "adj.",
+    "meaning": "可怕的"
+  },
+  {
+    "word": "terrific",
+    "pos": "adj.",
+    "meaning": "很棒的"
+  },
+  {
+    "word": "test",
+    "pos": "n.",
+    "meaning": "測驗"
+  },
+  {
+    "word": "textbook",
+    "pos": "n.",
+    "meaning": "教科書"
+  },
+  {
+    "word": "than",
+    "pos": "conj.",
+    "meaning": "比…"
+  },
+  {
+    "word": "thank",
+    "pos": "v.",
+    "meaning": "謝謝"
+  },
+  {
+    "word": "Thanksgiving",
+    "pos": "n.",
+    "meaning": "感恩節"
+  },
+  {
+    "word": "that",
+    "pos": "pron.",
+    "meaning": "那"
+  },
+  {
+    "word": "theater",
+    "pos": "n.",
+    "meaning": "電影院"
+  },
+  {
+    "word": "then",
+    "pos": "adv.",
+    "meaning": "然後"
+  },
+  {
+    "word": "there",
+    "pos": "adv.",
+    "meaning": "那裡"
+  },
+  {
+    "word": "therefore",
+    "pos": "adv.",
+    "meaning": "因此"
+  },
+  {
+    "word": "these",
+    "pos": "pron.",
+    "meaning": "這些"
+  },
+  {
+    "word": "thick",
+    "pos": "adj.",
+    "meaning": "厚的"
+  },
+  {
+    "word": "thief",
+    "pos": "n.",
+    "meaning": "小偷"
+  },
+  {
+    "word": "thin",
+    "pos": "adj.",
+    "meaning": "薄的"
+  },
+  {
+    "word": "thing",
+    "pos": "n.",
+    "meaning": "事情"
+  },
+  {
+    "word": "think",
+    "pos": "v.",
+    "meaning": "想"
+  },
+  {
+    "word": "third",
+    "pos": "adj.",
+    "meaning": "第三的"
+  },
+  {
+    "word": "thirsty",
+    "pos": "adj.",
+    "meaning": "口渴的"
+  },
+  {
+    "word": "thirteen",
+    "pos": "n.",
+    "meaning": "十三"
+  },
+  {
+    "word": "thirty",
+    "pos": "n.",
+    "meaning": "三十"
+  },
+  {
+    "word": "this",
+    "pos": "pron.",
+    "meaning": "這"
+  },
+  {
+    "word": "those",
+    "pos": "pron.",
+    "meaning": "那些"
+  },
+  {
+    "word": "though",
+    "pos": "conj.",
+    "meaning": "雖然"
+  },
+  {
+    "word": "thought",
+    "pos": "n.",
+    "meaning": "想法"
+  },
+  {
+    "word": "thousand",
+    "pos": "n.",
+    "meaning": "千"
+  },
+  {
+    "word": "three",
+    "pos": "n.",
+    "meaning": "三"
+  },
+  {
+    "word": "throat",
+    "pos": "n.",
+    "meaning": "喉嚨"
+  },
+  {
+    "word": "through",
+    "pos": "adv.",
+    "meaning": "自始至終"
+  },
+  {
+    "word": "throw",
+    "pos": "v.",
+    "meaning": "投，扔"
+  },
+  {
+    "word": "thumb",
+    "pos": "n.",
+    "meaning": "拇指"
+  },
+  {
+    "word": "thunder",
+    "pos": "n.",
+    "meaning": "雷"
+  },
+  {
+    "word": "Thursday",
+    "pos": "n.",
+    "meaning": "星期四"
+  },
+  {
+    "word": "ticket",
+    "pos": "n.",
+    "meaning": "票"
+  },
+  {
+    "word": "tidy",
+    "pos": "adj.",
+    "meaning": "整潔的"
+  },
+  {
+    "word": "tie",
+    "pos": "n.",
+    "meaning": "領帶"
+  },
+  {
+    "word": "tiger",
+    "pos": "n.",
+    "meaning": "老虎"
+  },
+  {
+    "word": "till",
+    "pos": "conj.",
+    "meaning": "直到"
+  },
+  {
+    "word": "time",
+    "pos": "n.",
+    "meaning": "時間"
+  },
+  {
+    "word": "tiny",
+    "pos": "adj.",
+    "meaning": "極小的"
+  },
+  {
+    "word": "tip",
+    "pos": "n.",
+    "meaning": "祕訣"
+  },
+  {
+    "word": "tired",
+    "pos": "adj.",
+    "meaning": "疲倦的"
+  },
+  {
+    "word": "title",
+    "pos": "n.",
+    "meaning": "標題"
+  },
+  {
+    "word": "to",
+    "pos": "prep.",
+    "meaning": "向，朝"
+  },
+  {
+    "word": "toast",
+    "pos": "n.",
+    "meaning": "吐司"
+  },
+  {
+    "word": "today",
+    "pos": "n.",
+    "meaning": "今天"
+  },
+  {
+    "word": "toe",
+    "pos": "n.",
+    "meaning": "腳趾頭"
+  },
+  {
+    "word": "tofu",
+    "pos": "n.",
+    "meaning": "豆腐"
+  },
+  {
+    "word": "together",
+    "pos": "adv.",
+    "meaning": "一起"
+  },
+  {
+    "word": "toilet",
+    "pos": "n.",
+    "meaning": "馬桶"
+  },
+  {
+    "word": "tomato",
+    "pos": "n.",
+    "meaning": "番茄"
+  },
+  {
+    "word": "tomorrow",
+    "pos": "n.",
+    "meaning": "明天"
+  },
+  {
+    "word": "tongue",
+    "pos": "n.",
+    "meaning": "舌頭"
+  },
+  {
+    "word": "tonight",
+    "pos": "n.",
+    "meaning": "今晚"
+  },
+  {
+    "word": "too",
+    "pos": "adv.",
+    "meaning": "也"
+  },
+  {
+    "word": "tool",
+    "pos": "n.",
+    "meaning": "工具"
+  },
+  {
+    "word": "tooth",
+    "pos": "n.",
+    "meaning": "牙齒"
+  },
+  {
+    "word": "toothache",
+    "pos": "n.",
+    "meaning": "牙痛"
+  },
+  {
+    "word": "toothbrush",
+    "pos": "n.",
+    "meaning": "牙刷"
+  },
+  {
+    "word": "top",
+    "pos": "n.",
+    "meaning": "上面"
+  },
+  {
+    "word": "topic",
+    "pos": "n.",
+    "meaning": "主題"
+  },
+  {
+    "word": "total",
+    "pos": "adj.",
+    "meaning": "完全的"
+  },
+  {
+    "word": "touch",
+    "pos": "v.",
+    "meaning": "感動"
+  },
+  {
+    "word": "toward",
+    "pos": "prep.",
+    "meaning": "朝"
+  },
+  {
+    "word": "towel",
+    "pos": "n.",
+    "meaning": "毛巾"
+  },
+  {
+    "word": "tower",
+    "pos": "n.",
+    "meaning": "塔"
+  },
+  {
+    "word": "town",
+    "pos": "n.",
+    "meaning": "城鎮"
+  },
+  {
+    "word": "toy",
+    "pos": "n.",
+    "meaning": "玩具"
+  },
+  {
+    "word": "trace",
+    "pos": "n.",
+    "meaning": "蹤跡"
+  },
+  {
+    "word": "track",
+    "pos": "v.",
+    "meaning": "跟蹤"
+  },
+  {
+    "word": "trade",
+    "pos": "n.",
+    "meaning": "貿易"
+  },
+  {
+    "word": "tradition",
+    "pos": "n.",
+    "meaning": "傳統"
+  },
+  {
+    "word": "traditional",
+    "pos": "adj.",
+    "meaning": "傳統的"
+  },
+  {
+    "word": "traffic",
+    "pos": "n.",
+    "meaning": "交通"
+  },
+  {
+    "word": "train",
+    "pos": "n.",
+    "meaning": "訓練"
+  },
+  {
+    "word": "trap",
+    "pos": "n.",
+    "meaning": "陷阱"
+  },
+  {
+    "word": "trash",
+    "pos": "n.",
+    "meaning": "垃圾"
+  },
+  {
+    "word": "travel",
+    "pos": "v.",
+    "meaning": "旅行"
+  },
+  {
+    "word": "treasure",
+    "pos": "n.",
+    "meaning": "寶藏"
+  },
+  {
+    "word": "treat",
+    "pos": "v.",
+    "meaning": "對待"
+  },
+  {
+    "word": "tree",
+    "pos": "n.",
+    "meaning": "樹"
+  },
+  {
+    "word": "triangle",
+    "pos": "n.",
+    "meaning": "三角形"
+  },
+  {
+    "word": "trick",
+    "pos": "n.",
+    "meaning": "惡作劇"
+  },
+  {
+    "word": "trip",
+    "pos": "n.",
+    "meaning": "旅行"
+  },
+  {
+    "word": "trouble",
+    "pos": "n.",
+    "meaning": "麻煩"
+  },
+  {
+    "word": "trousers",
+    "pos": "n.",
+    "meaning": "褲子"
+  },
+  {
+    "word": "truck",
+    "pos": "n.",
+    "meaning": "卡車"
+  },
+  {
+    "word": "true",
+    "pos": "adj.",
+    "meaning": "真的"
+  },
+  {
+    "word": "trumpet",
+    "pos": "n.",
+    "meaning": "喇叭"
+  },
+  {
+    "word": "trust",
+    "pos": "v.",
+    "meaning": "相信"
+  },
+  {
+    "word": "truth",
+    "pos": "n.",
+    "meaning": "事實"
+  },
+  {
+    "word": "try",
+    "pos": "v.",
+    "meaning": "試圖"
+  },
+  {
+    "word": "T-shirt",
+    "pos": "n.",
+    "meaning": "T 恤"
+  },
+  {
+    "word": "tube",
+    "pos": "n.",
+    "meaning": "管子"
+  },
+  {
+    "word": "Tuesday",
+    "pos": "n.",
+    "meaning": "星期二"
+  },
+  {
+    "word": "Tunnel",
+    "pos": "n.",
+    "meaning": "隧道"
+  },
+  {
+    "word": "turkey",
+    "pos": "n.",
+    "meaning": "火雞"
+  },
+  {
+    "word": "turn",
+    "pos": "v.",
+    "meaning": "轉彎"
+  },
+  {
+    "word": "turtle",
+    "pos": "n.",
+    "meaning": "烏龜"
+  },
+  {
+    "word": "twelve",
+    "pos": "n.",
+    "meaning": "十二"
+  },
+  {
+    "word": "twenty",
+    "pos": "n.",
+    "meaning": "二十"
+  },
+  {
+    "word": "twice",
+    "pos": "adv.",
+    "meaning": "兩次"
+  },
+  {
+    "word": "two",
+    "pos": "n.",
+    "meaning": "二"
+  },
+  {
+    "word": "type",
+    "pos": "v.",
+    "meaning": "打字"
+  },
+  {
+    "word": "typhoon",
+    "pos": "n.",
+    "meaning": "颱風"
+  },
+  {
+    "word": "ugly",
+    "pos": "adj.",
+    "meaning": "醜陋的"
+  },
+  {
+    "word": "umbrella",
+    "pos": "n.",
+    "meaning": "雨傘"
+  },
+  {
+    "word": "uncle",
+    "pos": "n.",
+    "meaning": "叔伯"
+  },
+  {
+    "word": "under",
+    "pos": "prep.",
+    "meaning": "在…下面"
+  },
+  {
+    "word": "underline",
+    "pos": "v.",
+    "meaning": "強調"
+  },
+  {
+    "word": "understand",
+    "pos": "v.",
+    "meaning": "了解"
+  },
+  {
+    "word": "underwear",
+    "pos": "n.",
+    "meaning": "內衣褲"
+  },
+  {
+    "word": "unhappy",
+    "pos": "adj.",
+    "meaning": "不快樂的"
+  },
+  {
+    "word": "uniform",
+    "pos": "n.",
+    "meaning": "制服"
+  },
+  {
+    "word": "unique",
+    "pos": "adj.",
+    "meaning": "獨一無二的"
+  },
+  {
+    "word": "universe",
+    "pos": "n.",
+    "meaning": "宇宙"
+  },
+  {
+    "word": "university",
+    "pos": "n.",
+    "meaning": "大學"
+  },
+  {
+    "word": "until",
+    "pos": "prep.",
+    "meaning": "直到…"
+  },
+  {
+    "word": "up",
+    "pos": "adv.",
+    "meaning": "向上"
+  },
+  {
+    "word": "upper",
+    "pos": "adj.",
+    "meaning": "上面的"
+  },
+  {
+    "word": "upstairs",
+    "pos": "adv.",
+    "meaning": "在樓上"
+  },
+  {
+    "word": "use",
+    "pos": "v.",
+    "meaning": "使用"
+  },
+  {
+    "word": "user",
+    "pos": "n.",
+    "meaning": "使用者"
+  },
+  {
+    "word": "useful",
+    "pos": "adj.",
+    "meaning": "有用的"
+  },
+  {
+    "word": "usual",
+    "pos": "adj.",
+    "meaning": "通常的"
+  },
+  {
+    "word": "usually",
+    "pos": "adv.",
+    "meaning": "通常"
+  },
+  {
+    "word": "vacation",
+    "pos": "n.",
+    "meaning": "假期"
+  },
+  {
+    "word": "valley",
+    "pos": "n.",
+    "meaning": "山谷"
+  },
+  {
+    "word": "valuable",
+    "pos": "adj.",
+    "meaning": "有價值的"
+  },
+  {
+    "word": "value",
+    "pos": "n.",
+    "meaning": "價值"
+  },
+  {
+    "word": "vegetable",
+    "pos": "n.",
+    "meaning": "蔬菜"
+  },
+  {
+    "word": "vendor",
+    "pos": "n.",
+    "meaning": "攤販"
+  },
+  {
+    "word": "very",
+    "pos": "adv.",
+    "meaning": "非常"
+  },
+  {
+    "word": "vest",
+    "pos": "n.",
+    "meaning": "背心"
+  },
+  {
+    "word": "victory",
+    "pos": "n.",
+    "meaning": "勝利"
+  },
+  {
+    "word": "video",
+    "pos": "n.",
+    "meaning": "錄影帶"
+  },
+  {
+    "word": "village",
+    "pos": "n.",
+    "meaning": "村莊"
+  },
+  {
+    "word": "vinegar",
+    "pos": "n.",
+    "meaning": "醋"
+  },
+  {
+    "word": "violin",
+    "pos": "n.",
+    "meaning": "小提琴"
+  },
+  {
+    "word": "visit",
+    "pos": "v.",
+    "meaning": "探訪"
+  },
+  {
+    "word": "visitor",
+    "pos": "n.",
+    "meaning": "訪客"
+  },
+  {
+    "word": "vocabulary",
+    "pos": "n.",
+    "meaning": "字彙"
+  },
+  {
+    "word": "voice",
+    "pos": "n.",
+    "meaning": "聲音"
+  },
+  {
+    "word": "volleyball",
+    "pos": "n.",
+    "meaning": "排球"
+  },
+  {
+    "word": "vote",
+    "pos": "v.",
+    "meaning": "投票"
+  },
+  {
+    "word": "waist",
+    "pos": "n.",
+    "meaning": "腰"
+  },
+  {
+    "word": "wait",
+    "pos": "v.",
+    "meaning": "等待"
+  },
+  {
+    "word": "waiter",
+    "pos": "n.",
+    "meaning": "服務生"
+  },
+  {
+    "word": "waitress",
+    "pos": "n.",
+    "meaning": "女服務生"
+  },
+  {
+    "word": "wake",
+    "pos": "v.",
+    "meaning": "醒"
+  },
+  {
+    "word": "walk",
+    "pos": "v.",
+    "meaning": "走"
+  },
+  {
+    "word": "wall",
+    "pos": "n.",
+    "meaning": "牆壁"
+  },
+  {
+    "word": "wallet",
+    "pos": "n.",
+    "meaning": "皮夾"
+  },
+  {
+    "word": "want",
+    "pos": "v.",
+    "meaning": "想要"
+  },
+  {
+    "word": "war",
+    "pos": "n.",
+    "meaning": "戰爭"
+  },
+  {
+    "word": "warm",
+    "pos": "adj.",
+    "meaning": "暖和的"
+  },
+  {
+    "word": "wash",
+    "pos": "v.",
+    "meaning": "洗滌"
+  },
+  {
+    "word": "waste",
+    "pos": "v.",
+    "meaning": "浪費"
+  },
+  {
+    "word": "watch",
+    "pos": "n.",
+    "meaning": "手錶"
+  },
+  {
+    "word": "water",
+    "pos": "n.",
+    "meaning": "水"
+  },
+  {
+    "word": "waterfall",
+    "pos": "n.",
+    "meaning": "瀑布"
+  },
+  {
+    "word": "watermelon",
+    "pos": "n.",
+    "meaning": "西瓜"
+  },
+  {
+    "word": "wave",
+    "pos": "n.",
+    "meaning": "波浪"
+  },
+  {
+    "word": "way",
+    "pos": "n.",
+    "meaning": "方式"
+  },
+  {
+    "word": "weak",
+    "pos": "adj.",
+    "meaning": "虛弱的"
+  },
+  {
+    "word": "weapon",
+    "pos": "n.",
+    "meaning": "武器"
+  },
+  {
+    "word": "wear",
+    "pos": "v.",
+    "meaning": "穿戴著"
+  },
+  {
+    "word": "weather",
+    "pos": "n.",
+    "meaning": "天氣"
+  },
+  {
+    "word": "wedding",
+    "pos": "n.",
+    "meaning": "結婚儀式"
+  },
+  {
+    "word": "Wednesday",
+    "pos": "n.",
+    "meaning": "星期三"
+  },
+  {
+    "word": "week",
+    "pos": "n.",
+    "meaning": "週"
+  },
+  {
+    "word": "weekday",
+    "pos": "n.",
+    "meaning": "平日"
+  },
+  {
+    "word": "weekend",
+    "pos": "n.",
+    "meaning": "週末"
+  },
+  {
+    "word": "weight",
+    "pos": "n.",
+    "meaning": "重量"
+  },
+  {
+    "word": "welcome",
+    "pos": "v.",
+    "meaning": "歡迎"
+  },
+  {
+    "word": "well",
+    "pos": "adv.",
+    "meaning": "很好地"
+  },
+  {
+    "word": "west",
+    "pos": "n.",
+    "meaning": "西方"
+  },
+  {
+    "word": "wet",
+    "pos": "adj.",
+    "meaning": "溼的"
+  },
+  {
+    "word": "whale",
+    "pos": "n.",
+    "meaning": "鯨魚"
+  },
+  {
+    "word": "what",
+    "pos": "pron.",
+    "meaning": "什麼"
+  },
+  {
+    "word": "wheel",
+    "pos": "n.",
+    "meaning": "車輪"
+  },
+  {
+    "word": "when",
+    "pos": "pron.",
+    "meaning": "何時"
+  },
+  {
+    "word": "where",
+    "pos": "pron.",
+    "meaning": "哪裡"
+  },
+  {
+    "word": "whether",
+    "pos": "conj.",
+    "meaning": "是否"
+  },
+  {
+    "word": "which",
+    "pos": "pron.",
+    "meaning": "哪個"
+  },
+  {
+    "word": "while",
+    "pos": "conj.",
+    "meaning": "當…時候"
+  },
+  {
+    "word": "white",
+    "pos": "adj.",
+    "meaning": "白色的"
+  },
+  {
+    "word": "who",
+    "pos": "pron.",
+    "meaning": "誰"
+  },
+  {
+    "word": "whole",
+    "pos": "adj.",
+    "meaning": "全體的"
+  },
+  {
+    "word": "whose",
+    "pos": "pron.",
+    "meaning": "誰的"
+  },
+  {
+    "word": "why",
+    "pos": "adv.",
+    "meaning": "為何"
+  },
+  {
+    "word": "wide",
+    "pos": "adj.",
+    "meaning": "廣大的"
+  },
+  {
+    "word": "wife",
+    "pos": "n.",
+    "meaning": "妻子"
+  },
+  {
+    "word": "wild",
+    "pos": "adj.",
+    "meaning": "野生的"
+  },
+  {
+    "word": "will",
+    "pos": "aux.",
+    "meaning": "將要"
+  },
+  {
+    "word": "win",
+    "pos": "v.",
+    "meaning": "獲勝"
+  },
+  {
+    "word": "wind",
+    "pos": "n.",
+    "meaning": "風"
+  },
+  {
+    "word": "window",
+    "pos": "n.",
+    "meaning": "窗戶"
+  },
+  {
+    "word": "windy",
+    "pos": "adj.",
+    "meaning": "風大的"
+  },
+  {
+    "word": "wine",
+    "pos": "n.",
+    "meaning": "酒"
+  },
+  {
+    "word": "wing",
+    "pos": "n.",
+    "meaning": "翅膀"
+  },
+  {
+    "word": "winner",
+    "pos": "n.",
+    "meaning": "優勝者"
+  },
+  {
+    "word": "winter",
+    "pos": "n.",
+    "meaning": "冬天"
+  },
+  {
+    "word": "wire",
+    "pos": "n.",
+    "meaning": "電線"
+  },
+  {
+    "word": "wise",
+    "pos": "adj.",
+    "meaning": "明智的"
+  },
+  {
+    "word": "wish",
+    "pos": "v.",
+    "meaning": "希望"
+  },
+  {
+    "word": "with",
+    "pos": "prep.",
+    "meaning": "有；用"
+  },
+  {
+    "word": "without",
+    "pos": "prep.",
+    "meaning": "沒有"
+  },
+  {
+    "word": "wolf",
+    "pos": "n.",
+    "meaning": "狼"
+  },
+  {
+    "word": "woman",
+    "pos": "n.",
+    "meaning": "女人"
+  },
+  {
+    "word": "wonder",
+    "pos": "v.",
+    "meaning": "驚訝"
+  },
+  {
+    "word": "wonderful",
+    "pos": "adj.",
+    "meaning": "極好的"
+  },
+  {
+    "word": "wood",
+    "pos": "n.",
+    "meaning": "木頭"
+  },
+  {
+    "word": "wool",
+    "pos": "n.",
+    "meaning": "羊毛"
+  },
+  {
+    "word": "word",
+    "pos": "n.",
+    "meaning": "字"
+  },
+  {
+    "word": "work",
+    "pos": "v.",
+    "meaning": "工作"
+  },
+  {
+    "word": "worker",
+    "pos": "n.",
+    "meaning": "工人"
+  },
+  {
+    "word": "world",
+    "pos": "n.",
+    "meaning": "世界"
+  },
+  {
+    "word": "worm",
+    "pos": "n.",
+    "meaning": "蟲"
+  },
+  {
+    "word": "worry",
+    "pos": "v.",
+    "meaning": "擔心"
+  },
+  {
+    "word": "worth",
+    "pos": "n.",
+    "meaning": "價值"
+  },
+  {
+    "word": "wound",
+    "pos": "n.",
+    "meaning": "受傷"
+  },
+  {
+    "word": "wrist",
+    "pos": "n.",
+    "meaning": "手腕"
+  },
+  {
+    "word": "write",
+    "pos": "v.",
+    "meaning": "寫"
+  },
+  {
+    "word": "writer",
+    "pos": "n.",
+    "meaning": "作者"
+  },
+  {
+    "word": "wrong",
+    "pos": "adj.",
+    "meaning": "不對的"
+  },
+  {
+    "word": "yard",
+    "pos": "n.",
+    "meaning": "院子"
+  },
+  {
+    "word": "year",
+    "pos": "n.",
+    "meaning": "年"
+  },
+  {
+    "word": "yellow",
+    "pos": "adj.",
+    "meaning": "黃色的"
+  },
+  {
+    "word": "yes",
+    "pos": "adv.",
+    "meaning": "是的"
+  },
+  {
+    "word": "yesterday",
+    "pos": "n.",
+    "meaning": "昨天"
+  },
+  {
+    "word": "yet",
+    "pos": "adv.",
+    "meaning": "尚未"
+  },
+  {
+    "word": "young",
+    "pos": "adj.",
+    "meaning": "年輕的"
+  },
+  {
+    "word": "youth",
+    "pos": "n.",
+    "meaning": "青春"
+  },
+  {
+    "word": "yummy",
+    "pos": "adj.",
+    "meaning": "好吃的"
+  },
+  {
+    "word": "zero",
+    "pos": "n.",
+    "meaning": "零"
+  },
+  {
+    "word": "zoo",
+    "pos": "n.",
+    "meaning": "動物園"
+  }
+]
+  </script>
+
+  <script>
+    let words = [];
+    let weakSet = new Set(JSON.parse(localStorage.getItem('weakWords') || '[]'));
+    let filteredWords = [];
+    let currentIndex = 0;
+    let cardFlipped = false;
+    let flashcardWeakMode = false;
+
+    let quizDirection = 'en-zh';
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizWrong = [];
+    let answerLocked = false;
+
+    loadWords();
+
+    function loadWords(){
+      fetch('./words.json')
+        .then(r => {
+          if(!r.ok) throw new Error('fetch failed');
+          return r.json();
+        })
+        .then(initWords)
+        .catch(() => {
+          try{
+            const embedded = document.getElementById('embeddedWords')?.textContent || '[]';
+            const data = JSON.parse(embedded);
+            initWords(data, true);
+          }catch(err){
+            document.getElementById('wordCountPill').textContent = '資料載入失敗';
+            document.getElementById('cardWord').textContent = '請改用同資料夾開啟，或重新下載新版網站';
+          }
+        });
+    }
+
+    function initWords(data, fromEmbedded = false){
+      words = Array.isArray(data) ? data : [];
+      document.getElementById('wordCountPill').textContent = fromEmbedded
+        ? `已載入 ${words.length} 個單字（離線模式）`
+        : `已載入 ${words.length} 個單字`;
+      filteredWords = [...words];
+      updateWeakCount();
+      renderCard();
+    }
+
+    function showScreen(id){
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if(id === 'flashcardScreen') renderCard();
+      if(id === 'quizScreen' && quizQuestions.length === 0) startQuiz();
+    }
+
+    function shuffle(arr){
+      const a = [...arr];
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]] = [a[j],a[i]];
+      }
+      return a;
+    }
+
+    function updateWeakCount(){
+      document.getElementById('weakCountStat').textContent = `不熟單字：${weakSet.size}`;
+      localStorage.setItem('weakWords', JSON.stringify([...weakSet]));
+    }
+
+    function setFilteredWords(mode){
+      flashcardWeakMode = mode === 'weak';
+      filteredWords = flashcardWeakMode
+        ? words.filter(w => weakSet.has(w.word))
+        : [...words];
+
+      if(filteredWords.length === 0){
+        filteredWords = [...words];
+        flashcardWeakMode = false;
+        alert('目前還沒有標記不熟單字，先從全部單字開始。');
+      }
+
+      currentIndex = 0;
+      cardFlipped = false;
+      document.getElementById('weakOnlyTag').classList.toggle('hidden', !flashcardWeakMode);
+      document.getElementById('flashcardMode').textContent = flashcardWeakMode ? '不熟單字模式' : '全部單字';
+      renderCard();
+    }
+
+    function startWeakMode(){
+      setFilteredWords('weak');
+      showScreen('flashcardScreen');
+    }
+
+    function currentWord(){
+      return filteredWords[currentIndex];
+    }
+
+    function renderCard(){
+      if(!filteredWords.length){
+        document.getElementById('cardWord').textContent = '尚無資料';
+        return;
+      }
+      const item = currentWord();
+      document.getElementById('cardWord').textContent = item.word;
+      document.getElementById('cardPos').textContent = item.pos || '';
+      document.getElementById('cardMeaning').textContent = item.meaning;
+      document.getElementById('cardMeaning').classList.toggle('hidden', !cardFlipped);
+      document.getElementById('cardHint').textContent = cardFlipped ? '再點一次可蓋回去' : '點卡片可翻牌';
+      document.getElementById('flashcardProgress').textContent = `第 ${currentIndex + 1} / ${filteredWords.length} 個`;
+      const weakBtn = document.getElementById('weakBtn');
+      weakBtn.textContent = weakSet.has(item.word) ? '⭐ 已標記不熟' : '⭐ 不熟';
+    }
+
+    function toggleCard(){
+      cardFlipped = !cardFlipped;
+      renderCard();
+    }
+
+    function nextCard(){
+      currentIndex = (currentIndex + 1) % filteredWords.length;
+      cardFlipped = false;
+      renderCard();
+    }
+
+    function prevCard(){
+      currentIndex = (currentIndex - 1 + filteredWords.length) % filteredWords.length;
+      cardFlipped = false;
+      renderCard();
+    }
+
+    function randomCard(){
+      currentIndex = Math.floor(Math.random() * filteredWords.length);
+      cardFlipped = false;
+      renderCard();
+    }
+
+    function toggleWeakCurrent(){
+      const item = currentWord();
+      if(weakSet.has(item.word)) weakSet.delete(item.word);
+      else weakSet.add(item.word);
+      updateWeakCount();
+
+      if(flashcardWeakMode){
+        const currentWordText = item.word;
+        filteredWords = words.filter(w => weakSet.has(w.word));
+        if(filteredWords.length === 0){
+          setFilteredWords('all');
+          return;
+        }
+        const newIdx = filteredWords.findIndex(w => w.word === currentWordText);
+        currentIndex = Math.max(0, newIdx);
+      }
+      renderCard();
+    }
+
+    function speakCurrent(){
+      const item = currentWord();
+      if(!item || !window.speechSynthesis) return;
+      const utter = new SpeechSynthesisUtterance(item.word);
+      utter.lang = 'en-US';
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utter);
+    }
+
+    function setQuizDirection(direction){
+      quizDirection = direction;
+      document.getElementById('modeEnZh').classList.toggle('active', direction === 'en-zh');
+      document.getElementById('modeZhEn').classList.toggle('active', direction === 'zh-en');
+      startQuiz();
+    }
+
+    function buildQuestionPool(count=50){
+      const base = shuffle(words).slice(0, Math.min(count, words.length));
+      return base.map(item => {
+        const useMeaning = quizDirection === 'en-zh';
+        const prompt = useMeaning ? item.word : item.meaning;
+        const answer = useMeaning ? item.meaning : item.word;
+
+        const distractorPool = shuffle(words.filter(w => w.word !== item.word)).slice(0, 100);
+        const options = new Set([answer]);
+        for(const d of distractorPool){
+          options.add(useMeaning ? d.meaning : d.word);
+          if(options.size === 4) break;
+        }
+
+        return {
+          item,
+          prompt,
+          answer,
+          options: shuffle([...options]).map((text, idx) => ({
+            label: ['A','B','C','D'][idx],
+            text,
+            correct: text === answer
+          }))
+        };
+      });
+    }
+
+    function startQuiz(){
+      if(!words.length) return;
+      quizQuestions = buildQuestionPool(50);
+      quizIndex = 0;
+      quizScore = 0;
+      quizWrong = [];
+      answerLocked = false;
+      document.getElementById('quizPanel').classList.remove('hidden');
+      document.getElementById('quizResult').classList.add('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion(){
+      const q = quizQuestions[quizIndex];
+      document.getElementById('quizCounter').textContent = `Question ${quizIndex + 1} / ${quizQuestions.length}`;
+      document.getElementById('quizScoreNow').textContent = `目前得分：${quizScore}`;
+      document.getElementById('quizPrompt').textContent = q.prompt;
+      document.getElementById('quizProgressBar').style.width = `${(quizIndex / quizQuestions.length) * 100}%`;
+      const box = document.getElementById('optionsBox');
+      box.innerHTML = '';
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option';
+        btn.innerHTML = `<strong>${opt.label}.</strong> ${opt.text}`;
+        btn.onclick = () => chooseOption(btn, opt);
+        box.appendChild(btn);
+      });
+      answerLocked = false;
+    }
+
+    function chooseOption(btn, opt){
+      if(answerLocked) return;
+      answerLocked = true;
+      const q = quizQuestions[quizIndex];
+      const optionButtons = [...document.querySelectorAll('.option')];
+
+      optionButtons.forEach((el, idx) => {
+        if(q.options[idx].correct) el.classList.add('correct');
+      });
+
+      if(opt.correct){
+        quizScore++;
+      }else{
+        btn.classList.add('wrong');
+        quizWrong.push({
+          prompt: q.prompt,
+          correct: q.answer,
+          word: q.item.word,
+          meaning: q.item.meaning
+        });
+      }
+
+      document.getElementById('quizScoreNow').textContent = `目前得分：${quizScore}`;
+
+      setTimeout(() => {
+        quizIndex++;
+        if(quizIndex >= quizQuestions.length) finishQuiz();
+        else renderQuestion();
+      }, 650);
+    }
+
+    function finishQuiz(){
+      document.getElementById('quizPanel').classList.add('hidden');
+      document.getElementById('quizResult').classList.remove('hidden');
+      document.getElementById('quizProgressBar').style.width = '100%';
+      const rate = Math.round((quizScore / quizQuestions.length) * 100);
+      document.getElementById('finalScore').textContent = `${quizScore} / ${quizQuestions.length}`;
+      document.getElementById('finalRate').textContent = `正確率：${rate}%`;
+      const mistakeBox = document.getElementById('mistakeBox');
+      if(quizWrong.length === 0){
+        mistakeBox.innerHTML = `<div class="mistake-item"><strong>太棒了！</strong><span>這次全部答對。</span></div>`;
+      }else{
+        mistakeBox.innerHTML = `<div style="text-align:left; font-weight:800; margin-top:10px;">答錯題目整理</div>` +
+          quizWrong.map(m => `
+            <div class="mistake-item">
+              <div><strong>${m.word}</strong>／${m.meaning}</div>
+              <div style="color:#6b7280;">本題正解：${m.correct}</div>
+            </div>
+          `).join('');
+      }
+    }
+  </script>
+</body>
+</html>
